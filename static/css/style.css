@@ -785,3 +785,236 @@ footer {
         text-align: center;
     }
 }
+
+/* Batch 2: Balanced 2x2 product grid & badge fix */
+.products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.price-badge {
+    white-space: nowrap;
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+/* Order Bumps (Add-ons) */
+.addons-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+}
+
+.addons-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.addons-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.addons-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #166534;
+    background: #dcfce7;
+    padding: 3px 9px;
+    border-radius: 20px;
+}
+
+.addon-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.addon-option:hover {
+    border-color: var(--accent);
+    background: #f0f9ff;
+}
+
+.addon-option input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+}
+
+.addon-content strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.35;
+}
+
+.addon-content small {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+/* Smart Delivery & Tangier Options */
+.delivery-box {
+    margin-bottom: 16px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+}
+
+.delivery-box-label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.delivery-radio-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e0f2fe;
+    cursor: pointer;
+}
+
+.delivery-radio-option input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    margin-top: 3px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+}
+
+.delivery-radio-option strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--primary);
+}
+
+.delivery-radio-option small {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.delivery-note {
+    margin-bottom: 16px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.86rem;
+}
+
+/* Smart Upgrade Nudge */
+.upgrade-nudge {
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.upgrade-nudge-text strong {
+    display: block;
+    font-size: 0.9rem;
+    color: #92400e;
+    margin-bottom: 3px;
+}
+
+.upgrade-nudge-text p {
+    font-size: 0.85rem;
+    color: #78350f;
+}
+
+.btn-nudge {
+    align-self: flex-start;
+    padding: 8px 14px;
+    font-size: 0.86rem;
+    background: #d97706;
+    color: #ffffff;
+}
+
+.btn-nudge:hover {
+    background: #b45309;
+}
+
+/* Live Order Summary */
+.order-summary {
+    margin: 18px 0 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+}
+
+.order-summary-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 8px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 0.88rem;
+    padding: 4px 0;
+}
+
+.summary-row span {
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.summary-row strong {
+    color: var(--text);
+    text-align: right;
+}
+
+@media (max-width: 720px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-row {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .summary-row strong {
+        text-align: left;
+    }
+}

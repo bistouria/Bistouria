@@ -117,7 +117,7 @@
                     </div>
                 </div>
 
-                <!-- باقة وسادتين (تجمع الموديلين بصورك الحالية) -->
+                <!-- باقة وسادتين -->
                 <div class="product-card">
                     <div class="product-img-split">
                         <img src="{{ url_for('static', filename='images/skill-1.jpg') }}" alt="Silicone Pad Model 1">
@@ -303,7 +303,7 @@
         </div>
     </section>
 
-    <!-- استمارة الطلب -->
+    <!-- استمارة الطلب الذكية -->
     <section id="order" class="section">
         <div class="container">
             <div class="order-box">
@@ -312,7 +312,17 @@
                     <p>{{ t.form_sub }}</p>
                 </div>
 
-                <form id="order-form" onsubmit="sendWhatsAppOrder(event)">
+                <form id="order-form" onsubmit="sendWhatsAppOrder(event)"
+                    data-whatsapp="{{ whatsapp }}"
+                    data-wa-greeting="{{ t.wa_greeting }}"
+                    data-wa-name="{{ t.wa_name }}"
+                    data-wa-phone="{{ t.wa_phone }}"
+                    data-wa-city="{{ t.wa_city }}"
+                    data-wa-product="{{ t.wa_product }}"
+                    data-wa-addons="{{ t.wa_addons }}"
+                    data-wa-delivery="{{ t.wa_delivery }}"
+                    data-summary-delivery-pending="{{ t.summary_delivery_pending }}"
+                    data-summary-delivery-cod="{{ t.summary_delivery_cod }}">
                     <div class="form-group">
                         <label for="product">{{ t.lbl_product }}</label>
                         <select id="product" required>
@@ -322,6 +332,32 @@
                             <option value="pad2">{{ t.opt_pad2 }}</option>
                             <option value="group3">{{ t.opt_group3 }}</option>
                         </select>
+                    </div>
+
+                    <!-- خيارات الترقية (Order Bump) -->
+                    <div class="addons-box">
+                        <div class="addons-head">
+                            <span class="addons-title">{{ t.addons_title }}</span>
+                            <span class="addons-badge">{{ t.addons_badge }}</span>
+                        </div>
+
+                        <label class="addon-option">
+                            <input type="checkbox" id="addon-threads" class="addon-checkbox" value="threads"
+                                data-label="{{ t.addon_threads_title }}">
+                            <span class="addon-content">
+                                <strong>{{ t.addon_threads_title }}</strong>
+                                <small>{{ t.addon_threads_sub }}</small>
+                            </span>
+                        </label>
+
+                        <label class="addon-option" id="addon-pad-row">
+                            <input type="checkbox" id="addon-pad" class="addon-checkbox" value="extra_pad"
+                                data-label="{{ t.addon_pad_title }}">
+                            <span class="addon-content">
+                                <strong>{{ t.addon_pad_title }}</strong>
+                                <small>{{ t.addon_pad_sub }}</small>
+                            </span>
+                        </label>
                     </div>
 
                     <div class="form-group">
@@ -345,6 +381,59 @@
                         </select>
                     </div>
 
+                    <!-- خيارات الاستلام الخاصة بمدينة طنجة -->
+                    <div id="tangier-delivery-box" class="delivery-box is-hidden">
+                        <span class="delivery-box-label">{{ t.tangier_mode_label }}</span>
+                        <label class="delivery-radio-option">
+                            <input type="radio" name="tangier_mode" value="pickup" checked
+                                data-label="{{ t.tangier_pickup_title }}">
+                            <span>
+                                <strong>{{ t.tangier_pickup_title }}</strong>
+                                <small>{{ t.tangier_pickup_sub }}</small>
+                            </span>
+                        </label>
+                        <label class="delivery-radio-option">
+                            <input type="radio" name="tangier_mode" value="home"
+                                data-label="{{ t.tangier_home_title }}">
+                            <span>
+                                <strong>{{ t.tangier_home_title }}</strong>
+                                <small>{{ t.tangier_home_sub }}</small>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- تنبيه التوصيل لباقي المدن -->
+                    <div id="other-city-note" class="delivery-note is-hidden">
+                        {{ t.other_city_note }}
+                    </div>
+
+                    <!-- اقتراح الترقية الذكي عند طلب وسادة فردية خارج طنجة -->
+                    <div id="pad-upgrade-nudge" class="upgrade-nudge is-hidden">
+                        <div class="upgrade-nudge-text">
+                            <strong>{{ t.nudge_title }}</strong>
+                            <p>{{ t.nudge_text }}</p>
+                        </div>
+                        <button type="button" class="btn btn-nudge" onclick="upgradeToPack2()">{{ t.nudge_btn
+                            }}</button>
+                    </div>
+
+                    <!-- ملخص الطلب الفوري -->
+                    <div class="order-summary">
+                        <div class="order-summary-title">{{ t.summary_title }}</div>
+                        <div class="summary-row">
+                            <span>{{ t.summary_product_lbl }} :</span>
+                            <strong id="summary-product">{{ t.opt_kit }}</strong>
+                        </div>
+                        <div class="summary-row is-hidden" id="summary-addons-row">
+                            <span>{{ t.summary_addons_lbl }} :</span>
+                            <strong id="summary-addons"></strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>{{ t.summary_delivery_lbl }} :</span>
+                            <strong id="summary-delivery">{{ t.summary_delivery_pending }}</strong>
+                        </div>
+                    </div>
+
                     <button type="submit" class="btn btn-full">{{ t.submit_btn }}</button>
                 </form>
             </div>
@@ -363,30 +452,131 @@
     </footer>
 
     <script>
+        const orderForm = document.getElementById('order-form');
+        const {
+            whatsapp,
+            waGreeting,
+            waName,
+            waPhone,
+            waCity,
+            waProduct,
+            waAddons,
+            waDelivery,
+            summaryDeliveryPending,
+            summaryDeliveryCod
+        } = orderForm.dataset;
+
+        const productSelect = document.getElementById('product');
+        const citySelect = document.getElementById('city');
+        const addonPadRow = document.getElementById('addon-pad-row');
+        const addonPadCheckbox = document.getElementById('addon-pad');
+        const addonCheckboxes = document.querySelectorAll('.addon-checkbox');
+        const tangierBox = document.getElementById('tangier-delivery-box');
+        const otherCityNote = document.getElementById('other-city-note');
+        const upgradeNudge = document.getElementById('pad-upgrade-nudge');
+        const tangierRadios = document.querySelectorAll('input[name="tangier_mode"]');
+
+        const summaryProductEl = document.getElementById('summary-product');
+        const summaryAddonsRow = document.getElementById('summary-addons-row');
+        const summaryAddonsEl = document.getElementById('summary-addons');
+        const summaryDeliveryEl = document.getElementById('summary-delivery');
+
+        function getSelectedAddons() {
+            const selected = [];
+            addonCheckboxes.forEach((cb) => {
+                if (cb.checked && !cb.closest('.addon-option').classList.contains('is-hidden')) {
+                    selected.push(cb.dataset.label);
+                }
+            });
+            return selected;
+        }
+
+        function getDeliveryLabel() {
+            const cityVal = citySelect.value;
+            if (!cityVal) return summaryDeliveryPending;
+            if (cityVal === 'Tanger') {
+                const checkedRadio = document.querySelector('input[name="tangier_mode"]:checked');
+                return checkedRadio ? checkedRadio.dataset.label : summaryDeliveryCod;
+            }
+            return summaryDeliveryCod;
+        }
+
+        function updateOrderUX() {
+            const productVal = productSelect.value;
+            const cityVal = citySelect.value;
+
+            // 1. إظهار أو إخفاء خيار الوسادة الثانية لتجنب التكرار مع باقة الوسادتين والمجموعات
+            const allowExtraPad = (productVal === 'kit' || productVal === 'pad1' || productVal === 'pad2');
+            addonPadRow.classList.toggle('is-hidden', !allowExtraPad);
+            if (!allowExtraPad) {
+                addonPadCheckbox.checked = false;
+            }
+
+            // 2. منطق التوصيل الذكي حسب المدينة
+            const isTangier = (cityVal === 'Tanger');
+            const isOtherCity = (cityVal !== '' && !isTangier);
+            tangierBox.classList.toggle('is-hidden', !isTangier);
+            otherCityNote.classList.toggle('is-hidden', !isOtherCity);
+
+            // 3. اقتراح الترقية الذكي للوسادة الفردية خارج طنجة
+            const showPadNudge = isOtherCity && (productVal === 'pad1' || productVal === 'pad2');
+            upgradeNudge.classList.toggle('is-hidden', !showPadNudge);
+
+            // 4. تحديث الملخص الفوري
+            summaryProductEl.textContent = productSelect.selectedOptions[0].text;
+            const addons = getSelectedAddons();
+            if (addons.length > 0) {
+                summaryAddonsEl.textContent = addons.join(' + ');
+                summaryAddonsRow.classList.remove('is-hidden');
+            } else {
+                summaryAddonsRow.classList.add('is-hidden');
+            }
+            summaryDeliveryEl.textContent = getDeliveryLabel();
+        }
+
         function selectProduct(productKey) {
-            const select = document.getElementById('product');
-            select.value = productKey;
-            select.dispatchEvent(new Event('change'));
+            productSelect.value = productKey;
+            updateOrderUX();
             document.getElementById('order-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function upgradeToPack2() {
+            productSelect.value = 'pack2';
+            updateOrderUX();
         }
 
         function sendWhatsAppOrder(e) {
             e.preventDefault();
-            const waNumber = "{{ whatsapp }}";
-            const product = document.getElementById('product').selectedOptions[0].text;
+            const productText = productSelect.selectedOptions[0].text;
             const name = document.getElementById('name').value.trim();
-            const city = document.getElementById('city').selectedOptions[0].text;
             const phone = document.getElementById('phone').value.trim();
-            const message = `{{ t.wa_greeting }}\n` +
-                `- {{ t.wa_name }} : ${name}\n` +
-                `- {{ t.wa_phone }} : ${phone}\n` +
-                `- {{ t.wa_city }} : ${city}\n` +
-                `- {{ t.wa_product }} : ${product}`;
+            const cityText = citySelect.selectedOptions[0].text;
+            const addons = getSelectedAddons();
+            const deliveryLabel = getDeliveryLabel();
 
-            window.location.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+            const lines = [
+                waGreeting,
+                `- ${waName} : ${name}`,
+                `- ${waPhone} : ${phone}`,
+                `- ${waCity} : ${cityText}`,
+                `- ${waProduct} : ${productText}`
+            ];
+
+            if (addons.length > 0) {
+                lines.push(`- ${waAddons} : ${addons.join(' + ')}`);
+            }
+            lines.push(`- ${waDelivery} : ${deliveryLabel}`);
+
+            const message = lines.join('\n');
+            window.location.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
         }
 
-        const orderForm = document.getElementById('order-form');
+        productSelect.addEventListener('change', updateOrderUX);
+        citySelect.addEventListener('change', updateOrderUX);
+        addonCheckboxes.forEach((cb) => cb.addEventListener('change', updateOrderUX));
+        tangierRadios.forEach((radio) => radio.addEventListener('change', updateOrderUX));
+        updateOrderUX();
+
         const mobileStickyCta = document.querySelector('.mobile-sticky-cta');
 
         if ('IntersectionObserver' in window && orderForm && mobileStickyCta) {

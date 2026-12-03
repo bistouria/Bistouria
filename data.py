@@ -10,13 +10,14 @@ SITE_URL = "https://bistouria.ma"
 
 # =========================================================
 # الأسعار المؤقتة (عدّلها هنا فقط بعد إكمال الحساب المحاسبي)
-# ترك القيمة None يعرض شارة ترويجية مؤقتة بدل رقم غير محسوم
 # =========================================================
 PRICES = {
     "kit": 250,  # الطقم الجراحي الكامل (مؤقت)
     "pad": 85,  # الوسادة الفردية (مؤقت)
     "pack2": None,  # باقة وسادتين (أضف الرقم لاحقاً، مثلاً 179)
     "group3": None,  # عرض 3 أطقم للطلبة (أضف الرقم لاحقاً)
+    "addon_threads": None,  # سعر عبوة الخيوط الإضافية (اختياري لاحقاً)
+    "addon_pad": None,  # سعر الوسادة الثانية كإضافة (اختياري لاحقاً)
     "currency": "MAD",
 }
 
@@ -121,7 +122,7 @@ CONTENT = {
         "faq_2_a": "Oui, grâce à sa structure en 3 couches renforcée, chaque coussinet supporte des dizaines de séances d'entraînement si vous retirez délicatement les fils.",
         "faq_3_q": "Quels sont les délais de livraison au Maroc ?",
         "faq_3_a": "24h sur Tanger, et entre 24h et 48h ouvrables vers Rabat, Casablanca, Fès, Marrakech, Agadir, Oujda et toutes les villes du Maroc.",
-        # Formulaire
+        # Formulaire & Logique intelligente (Batch 2)
         "form_title": "Passer votre commande",
         "form_sub": "Remplissez vos informations, nous confirmons votre commande sur WhatsApp.",
         "lbl_product": "Produit souhaité",
@@ -136,11 +137,38 @@ CONTENT = {
         "city_placeholder": "Sélectionnez votre ville",
         "lbl_phone": "Numéro de téléphone (WhatsApp)",
         "ph_phone": "Ex: 06XXXXXXXX",
+        # Livraison intelligente
+        "tangier_mode_label": "Mode de réception à Tanger",
+        "tangier_pickup_title": "Retrait & vérification gratuite à Tanger (0 MAD)",
+        "tangier_pickup_sub": "Remise en main propre avec inspection complète avant paiement.",
+        "tangier_home_title": "Livraison à domicile à Tanger (24h)",
+        "tangier_home_sub": "Paiement à la livraison (COD) directement chez vous.",
+        "other_city_note": "Livraison rapide 24h–48h avec paiement à la livraison (COD). Les frais exacts sont confirmés sur WhatsApp avant expédition.",
+        "nudge_title": "Astuce livraison hors Tanger",
+        "nudge_text": "Pour rentabiliser la livraison vers votre ville, passez au Pack 2 Coussinets (Classique + Multi-angles) dans le même colis.",
+        "nudge_btn": "Passer au Pack 2 Coussinets",
+        # Order Bumps (Upsell)
+        "addons_title": "Complétez votre colis (optionnel)",
+        "addons_badge": "Sans frais de livraison supplémentaires",
+        "addon_threads_title": "Ajouter un lot de fils d'entraînement Nylon 4-0 supplémentaires",
+        "addon_threads_sub": "Idéal pour s'entraîner plusieurs semaines sans manquer de fils.",
+        "addon_pad_title": "Ajouter un 2ème coussinet en silicone (modèle complémentaire)",
+        "addon_pad_sub": "Tarif préférentiel dans le même colis pour varier les motifs de plaies.",
+        # Résumé en direct
+        "summary_title": "Récapitulatif de votre commande",
+        "summary_product_lbl": "Produit",
+        "summary_addons_lbl": "Options",
+        "summary_delivery_lbl": "Livraison",
+        "summary_delivery_pending": "Sélectionnez votre ville ci-dessus",
+        "summary_delivery_cod": "Livraison 24h–48h (Paiement à la livraison)",
+        # Message WhatsApp
         "wa_greeting": "Bonjour Bistouria.ma, je souhaite commander :",
         "wa_name": "Nom",
         "wa_phone": "Téléphone",
         "wa_city": "Ville",
         "wa_product": "Produit",
+        "wa_addons": "Options ajoutées",
+        "wa_delivery": "Mode de réception",
         "submit_btn": "Commander via WhatsApp",
         "footer_note": "Usage éducatif et simulation médicale uniquement (matériel non stérile).",
     },
@@ -223,7 +251,7 @@ CONTENT = {
         "faq_2_a": "Yes, thanks to its reinforced 3-layer structure, each pad withstands dozens of practice sessions when sutures are removed carefully.",
         "faq_3_q": "How fast is delivery across Morocco?",
         "faq_3_a": "24h in Tangier, and 24h to 48h business days to Rabat, Casablanca, Fez, Marrakech, Agadir, Oujda, and all Moroccan cities.",
-        # Form
+        # Form & Smart Logic (Batch 2)
         "form_title": "Place Your Order",
         "form_sub": "Fill in your details below to confirm your order directly via WhatsApp.",
         "lbl_product": "Select Product",
@@ -238,11 +266,38 @@ CONTENT = {
         "city_placeholder": "Select your city",
         "lbl_phone": "Phone Number (WhatsApp)",
         "ph_phone": "Ex: 06XXXXXXXX",
+        # Smart delivery
+        "tangier_mode_label": "Delivery option in Tangier",
+        "tangier_pickup_title": "Free local pickup & inspection in Tangier (0 MAD)",
+        "tangier_pickup_sub": "Hand-to-hand pickup with full content inspection before paying.",
+        "tangier_home_title": "Home delivery in Tangier (24h)",
+        "tangier_home_sub": "Fast local courier with Cash on Delivery (COD).",
+        "other_city_note": "Fast 24h–48h delivery with Cash on Delivery (COD). Exact shipping fee is confirmed on WhatsApp before dispatch.",
+        "nudge_title": "Smart shipping tip outside Tangier",
+        "nudge_text": "Get better value on shipping to your city by upgrading to the 2-Pad Bundle (Classic + Multi-Angle) in one parcel.",
+        "nudge_btn": "Upgrade to 2-Pad Bundle",
+        # Order Bumps (Upsell)
+        "addons_title": "Complete your parcel (optional)",
+        "addons_badge": "No extra shipping fee",
+        "addon_threads_title": "Add an extra pack of 4-0 Nylon training threads",
+        "addon_threads_sub": "Keep practicing for weeks without running out of sutures.",
+        "addon_pad_title": "Add a 2nd silicone pad (complementary wound model)",
+        "addon_pad_sub": "Preferential add-on rate inside the same parcel.",
+        # Live summary
+        "summary_title": "Order Summary",
+        "summary_product_lbl": "Product",
+        "summary_addons_lbl": "Add-ons",
+        "summary_delivery_lbl": "Delivery",
+        "summary_delivery_pending": "Select your city above",
+        "summary_delivery_cod": "24h–48h Delivery (Cash on Delivery)",
+        # WhatsApp Message
         "wa_greeting": "Hello Bistouria.ma, I would like to place an order:",
         "wa_name": "Name",
         "wa_phone": "Phone",
         "wa_city": "City",
         "wa_product": "Product",
+        "wa_addons": "Add-ons",
+        "wa_delivery": "Delivery option",
         "submit_btn": "Order via WhatsApp",
         "footer_note": "For educational and medical simulation use only (non-sterile equipment).",
     },
