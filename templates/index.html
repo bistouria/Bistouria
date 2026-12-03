@@ -545,7 +545,7 @@
             updateOrderUX();
         }
 
-        function sendWhatsAppOrder(e) {
+        async function sendWhatsAppOrder(e) {
             e.preventDefault();
             const productText = productSelect.selectedOptions[0].text;
             const name = document.getElementById('name').value.trim();
@@ -553,6 +553,19 @@
             const cityText = citySelect.selectedOptions[0].text;
             const addons = getSelectedAddons();
             const deliveryLabel = getDeliveryLabel();
+            const checkedTangierMode = document.querySelector('input[name="tangier_mode"]:checked');
+            const orderDetails = {
+                lang: document.documentElement.lang,
+                name,
+                phone,
+                city: cityText,
+                product_key: productSelect.value,
+                product_label: productText,
+                addons,
+                delivery_mode: citySelect.value === 'Tanger'
+                    ? (checkedTangierMode ? checkedTangierMode.value : '')
+                    : (citySelect.value ? 'cod' : '')
+            };
 
             const lines = [
                 waGreeting,
@@ -568,6 +581,20 @@
             lines.push(`- ${waDelivery} : ${deliveryLabel}`);
 
             const message = lines.join('\n');
+            let timeoutId;
+            const timeout = new Promise((resolve) => {
+                timeoutId = setTimeout(resolve, 800);
+            });
+            await Promise.race([
+                fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderDetails),
+                    keepalive: true
+                }).catch(() => null),
+                timeout
+            ]);
+            clearTimeout(timeoutId);
             window.location.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
         }
 
