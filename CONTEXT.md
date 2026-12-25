@@ -1,0 +1,13 @@
+# Bistouria.ma — Project Context
+- **Stack:** Python / Flask (`app.py`), data separated in `data.py`, single template `templates/index.html`, responsive styles `static/css/style.css`.
+- **Live Features:**
+  - Bilingual FR (default) / EN interface.
+  - Product grid (Kit Complet de Suture, Coussinet Individuel, Pack 2 Coussinets) + Pack Groupe.
+  - Smart Tangier pickup/delivery vs other Moroccan cities + Order Bumps + live summary.
+  - Order logging via `POST /api/orders` into SQLite (`orders.db`) and `utf-8-sig` CSV (`orders.csv`) before redirecting to WhatsApp.
+  - Repo hygiene: `.gitignore` excludes `__pycache__/`, `*.pyc`, `orders.db`, `orders.csv`, and `.env`.
+- **Deployment Workflow:** Local folder (`D:\Documents\Bistouria`) -> GitHub (`bistouria/Bistouria`) -> PythonAnywhere (`cd ~/mysite && git pull origin main` + Reload Web).
+- **Do NOT modify unless explicitly asked:**
+  - Final prices in `data.py`.
+  - `BISTOURIA_WHATSAPP` / WhatsApp Business number.
+  - Real product photos/videos and custom domain `bistouria.ma`.
