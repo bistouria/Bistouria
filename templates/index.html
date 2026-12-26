@@ -16,6 +16,7 @@
     <meta property="og:url" content="{{ site_url }}/">
     <meta property="og:image" content="{{ url_for('static', filename='images/Pack-1.jpg', _external=True) }}">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0F2942">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +30,16 @@
         <div class="container nav-inner">
             <a href="/?lang={{ t.lang_code }}" class="brand">BISTOURIA<span>.MA</span></a>
             <div class="nav-actions">
-                <a href="{{ instagram }}" target="_blank" rel="noopener noreferrer" class="nav-link">Instagram</a>
+                <a href="{{ instagram }}" target="_blank" rel="noopener noreferrer" class="nav-link"
+                    aria-label="Instagram">
+                    <svg class="nav-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                    <span class="nav-link-text">Instagram</span>
+                </a>
                 <a href="{{ t.switch_url }}" class="lang-btn">{{ t.switch_label }}</a>
                 <a href="#order-form" class="btn btn-primary nav-order-cta"
                     style="padding: 8px 16px; font-size: 0.9rem;">{{ t.cta_primary }}</a>
@@ -38,6 +48,12 @@
     </header>
 
     <section class="hero">
+        <svg class="hero-thread" viewBox="0 0 520 360" fill="none" aria-hidden="true" focusable="false">
+            <path class="hero-thread-path" d="M8 300 C 120 300, 150 90, 270 110 S 430 250, 512 60" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-dasharray="3 11"></path>
+            <circle cx="512" cy="60" r="5" fill="currentColor"></circle>
+            <circle cx="8" cy="300" r="4" fill="currentColor" opacity="0.6"></circle>
+        </svg>
         <div class="container">
             <span class="badge">{{ t.badge }}</span>
             <h1>{{ t.hero_title }}</h1>
@@ -53,15 +69,36 @@
     <div class="trust-bar">
         <div class="container trust-grid">
             <div class="trust-item">
-                <span class="trust-icon" aria-hidden="true">✓</span>
+                <span class="trust-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="2" y="6" width="20" height="12" rx="2.5"></rect>
+                        <circle cx="12" cy="12" r="2.6"></circle>
+                        <path d="M6 12h.01M18 12h.01"></path>
+                    </svg>
+                </span>
                 <span>{{ t.trust_1 }}</span>
             </div>
             <div class="trust-item">
-                <span class="trust-icon" aria-hidden="true">◷</span>
+                <span class="trust-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M1.5 6h12v10h-12z"></path>
+                        <path d="M13.5 9.5h4l3.5 3.5v3h-7.5z"></path>
+                        <circle cx="6" cy="18" r="2"></circle>
+                        <circle cx="17.5" cy="18" r="2"></circle>
+                    </svg>
+                </span>
                 <span>{{ t.trust_2 }}</span>
             </div>
             <div class="trust-item">
-                <span class="trust-icon" aria-hidden="true">◉</span>
+                <span class="trust-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"></path>
+                        <path d="m9 10 2 2 4-4"></path>
+                    </svg>
+                </span>
                 <span>{{ t.trust_3 }}</span>
             </div>
         </div>
@@ -161,8 +198,10 @@
             <div class="products-grid">
                 <!-- الطقم الكامل -->
                 <div class="product-card featured">
-                    <img src="{{ url_for('static', filename='images/Pack-1.jpg') }}" alt="Surgical Suture Kit"
-                        class="product-img">
+                    <div class="product-media">
+                        <img src="{{ url_for('static', filename='images/Pack-1.jpg') }}" alt="Surgical Suture Kit"
+                            class="product-img">
+                    </div>
                     <div class="product-body">
                         <span class="product-tag">{{ t.comparison_recommended }}</span>
                         <h3>{{ t.kit_name }}</h3>
@@ -198,8 +237,10 @@
 
                 <!-- وسادة السيليكون - موديل 1 -->
                 <div class="product-card">
-                    <img src="{{ url_for('static', filename='images/skill-2.jpg') }}" alt="Silicone Pad Model 1"
-                        class="product-img">
+                    <div class="product-media">
+                        <img src="{{ url_for('static', filename='images/skill-2.jpg') }}" alt="Silicone Pad Model 1"
+                            class="product-img">
+                    </div>
                     <div class="product-body">
                         <h3>{{ t.pad1_name }}</h3>
                         <p>{{ t.pad1_desc }}</p>
@@ -213,8 +254,10 @@
 
                 <!-- وسادة السيليكون - موديل 2 -->
                 <div class="product-card">
-                    <img src="{{ url_for('static', filename='images/skill-1.jpg') }}" alt="Silicone Pad Model 2"
-                        class="product-img">
+                    <div class="product-media">
+                        <img src="{{ url_for('static', filename='images/skill-1.jpg') }}" alt="Silicone Pad Model 2"
+                            class="product-img">
+                    </div>
                     <div class="product-body">
                         <h3>{{ t.pad2_name }}</h3>
                         <p>{{ t.pad2_desc }}</p>
@@ -305,37 +348,43 @@
                 <h2 id="techniques-title">{{ t.techniques_title }}</h2>
             </div>
             <div class="techniques-grid">
-                <article class="technique-card">
+                <article class="technique-card technique-beginner">
                     <div class="technique-card-heading">
                         <h3>{{ t.technique_simple_name }}</h3>
-                        <span class="level-badge level-beginner">{{ t.level_beginner }}</span>
+                        <span class="level-badge level-beginner"><span class="level-meter" aria-hidden="true"><i></i><i></i><i></i></span>{{ t.level_beginner }}</span>
                     </div>
                     <p>{{ t.technique_simple_desc }}</p>
                 </article>
-                <article class="technique-card">
+                <article class="technique-card technique-intermediate">
                     <div class="technique-card-heading">
                         <h3>{{ t.technique_continuous_name }}</h3>
-                        <span class="level-badge level-intermediate">{{ t.level_intermediate }}</span>
+                        <span class="level-badge level-intermediate"><span class="level-meter" aria-hidden="true"><i></i><i></i><i></i></span>{{ t.level_intermediate }}</span>
                     </div>
                     <p>{{ t.technique_continuous_desc }}</p>
                 </article>
-                <article class="technique-card">
+                <article class="technique-card technique-advanced">
                     <div class="technique-card-heading">
                         <h3>{{ t.technique_blair_name }}</h3>
-                        <span class="level-badge level-advanced">{{ t.level_advanced }}</span>
+                        <span class="level-badge level-advanced"><span class="level-meter" aria-hidden="true"><i></i><i></i><i></i></span>{{ t.level_advanced }}</span>
                     </div>
                     <p>{{ t.technique_blair_desc }}</p>
                 </article>
-                <article class="technique-card">
+                <article class="technique-card technique-intermediate">
                     <div class="technique-card-heading">
                         <h3>{{ t.technique_knot_name }}</h3>
-                        <span class="level-badge level-intermediate">{{ t.level_intermediate }}</span>
+                        <span class="level-badge level-intermediate"><span class="level-meter" aria-hidden="true"><i></i><i></i><i></i></span>{{ t.level_intermediate }}</span>
                     </div>
                     <p>{{ t.technique_knot_desc }}</p>
                 </article>
             </div>
             <a class="techniques-cta" href="{{ instagram }}" target="_blank" rel="noopener noreferrer">
-                {{ t.techniques_instagram_cta }}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+                <span>{{ t.techniques_instagram_cta }}</span>
             </a>
         </div>
     </section>
@@ -348,18 +397,48 @@
                 <h2>{{ t.faq_title }}</h2>
             </div>
             <div class="faq-list">
-                <div class="faq-item">
-                    <h4>{{ t.faq_1_q }}</h4>
-                    <p>{{ t.faq_1_a }}</p>
-                </div>
-                <div class="faq-item">
-                    <h4>{{ t.faq_2_q }}</h4>
-                    <p>{{ t.faq_2_a }}</p>
-                </div>
-                <div class="faq-item">
-                    <h4>{{ t.faq_3_q }}</h4>
-                    <p>{{ t.faq_3_a }}</p>
-                </div>
+                <details class="faq-item" name="faq" open>
+                    <summary>
+                        <h4>{{ t.faq_1_q }}</h4>
+                        <span class="faq-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <line class="faq-icon-v" x1="12" y1="5" x2="12" y2="19"></line>
+                            </svg>
+                        </span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>{{ t.faq_1_a }}</p>
+                    </div>
+                </details>
+                <details class="faq-item" name="faq">
+                    <summary>
+                        <h4>{{ t.faq_2_q }}</h4>
+                        <span class="faq-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <line class="faq-icon-v" x1="12" y1="5" x2="12" y2="19"></line>
+                            </svg>
+                        </span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>{{ t.faq_2_a }}</p>
+                    </div>
+                </details>
+                <details class="faq-item" name="faq">
+                    <summary>
+                        <h4>{{ t.faq_3_q }}</h4>
+                        <span class="faq-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <line class="faq-icon-v" x1="12" y1="5" x2="12" y2="19"></line>
+                            </svg>
+                        </span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>{{ t.faq_3_a }}</p>
+                    </div>
+                </details>
             </div>
         </div>
     </section>
@@ -422,6 +501,7 @@
                         </label>
                     </div>
 
+                    <div class="form-row">
                     <div class="form-group">
                         <label for="name">{{ t.lbl_name }}</label>
                         <input type="text" id="name" autocomplete="name" placeholder="{{ t.ph_name }}" required>
@@ -431,6 +511,7 @@
                         <label for="phone">{{ t.lbl_phone }}</label>
                         <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="{{ t.ph_phone }}"
                             required>
+                    </div>
                     </div>
 
                     <div class="form-group">
@@ -471,6 +552,13 @@
 
                     <!-- اقتراح الترقية الذكي عند طلب وسادة فردية خارج طنجة -->
                     <div id="pad-upgrade-nudge" class="upgrade-nudge is-hidden">
+                        <span class="nudge-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+                                <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"></path>
+                            </svg>
+                        </span>
                         <div class="upgrade-nudge-text">
                             <strong>{{ t.nudge_title }}</strong>
                             <p>{{ t.nudge_text }}</p>
@@ -506,13 +594,27 @@
                         </svg>
                         <span>{{ t.submit_btn }}</span>
                     </button>
-                    <p class="form-reassurance">{{ t.form_reassurance }}</p>
+                    <p class="form-reassurance">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                        <span>{{ t.form_reassurance }}</span>
+                    </p>
                 </form>
             </div>
         </div>
     </section>
 
-    <a href="#order-form" class="mobile-sticky-cta">{{ t.cta_primary }}</a>
+    <a href="#order-form" class="mobile-sticky-cta">
+        <span>{{ t.cta_primary }}</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="13 6 19 12 13 18"></polyline>
+        </svg>
+    </a>
 
     <footer>
         <div class="social-links">
@@ -686,6 +788,43 @@
             });
             orderFormObserver.observe(orderForm);
         }
+    </script>
+
+<script>
+        /* Visual enhancements only: header state + scroll reveal (no order logic) */
+        (function () {
+            var header = document.querySelector('header');
+            if (header) {
+                var onScroll = function () {
+                    header.classList.toggle('is-scrolled', window.scrollY > 8);
+                };
+                onScroll();
+                window.addEventListener('scroll', onScroll, { passive: true });
+            }
+
+            var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+            var targets = document.querySelectorAll(
+                '.section-head, .trust-grid, .feature-card, .edu-notice, .product-card, .group-banner, ' +
+                '.comparison-card, .technique-card, .techniques-cta, .faq-item, .order-box'
+            );
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+            targets.forEach(function (el) {
+                var position = Array.prototype.indexOf.call(el.parentNode.children, el);
+                el.style.setProperty('--reveal-delay', (position % 4) * 80 + 'ms');
+                el.classList.add('reveal-item');
+                observer.observe(el);
+            });
+        })();
     </script>
 
 </body>
