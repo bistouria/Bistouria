@@ -310,6 +310,7 @@ summary:focus-visible {
     top: 48px;
     right: -30px;
     width: min(560px, 46vw);
+    height: auto;
     color: rgba(125, 211, 252, 0.5);
     pointer-events: none;
 }
@@ -1900,6 +1901,12 @@ footer::before {
     transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
 }
 
+.mobile-sticky-cta svg {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+}
+
 .mobile-sticky-cta.is-hidden {
     opacity: 0;
     transform: translateY(calc(100% + 16px));
@@ -2177,12 +2184,6 @@ footer::before {
         text-align: center;
         text-decoration: none;
         -webkit-tap-highlight-color: transparent;
-    }
-
-    .mobile-sticky-cta svg {
-        flex: 0 0 18px;
-        width: 18px;
-        height: 18px;
     }
 
     .mobile-sticky-cta:active {

@@ -20,8 +20,18 @@ from data import (
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE_PATH = os.path.join(BASE_DIR, "orders.db")
 CSV_PATH = os.path.join(BASE_DIR, "orders.csv")
+STYLE_CSS_PATH = os.path.join(BASE_DIR, "static", "css", "style.css")
 
 app = Flask(__name__)
+
+
+@app.context_processor
+def inject_css_version():
+    try:
+        css_version = int(os.path.getmtime(STYLE_CSS_PATH))
+    except OSError:
+        css_version = 1
+    return {"css_version": css_version}
 
 
 def initialize_database():
