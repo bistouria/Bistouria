@@ -25,6 +25,14 @@
 </head>
 
 <body>
+    {#- Affichage unique des prix : 0 -> "00 DH", None -> badge "Offre préférentielle" -#}
+    {%- macro price_display(value) -%}
+    {%- if value is not none -%}
+    <span class="price">{{ "%02d"|format(value|int) }} {{ prices.currency }}</span>
+    {%- else -%}
+    <span class="price-badge">{{ t.price_tbd_badge }}</span>
+    {%- endif -%}
+    {%- endmacro %}
 
     <header>
         <div class="container nav-inner">
@@ -193,6 +201,14 @@
                 <span class="section-eyebrow">{{ t.eyebrow_products }}</span>
                 <h2>{{ t.products_title }}</h2>
                 <p>{{ t.products_sub }}</p>
+                <span class="price-note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15.5 14"></polyline>
+                    </svg>
+                    <span>{{ t.price_note }}</span>
+                </span>
             </div>
 
             <div class="products-grid">
@@ -207,7 +223,7 @@
                         <h3>{{ t.kit_name }}</h3>
                         <p>{{ t.kit_desc }}</p>
                         <div class="price-row">
-                            <span class="price">{{ prices.kit }} {{ prices.currency }}</span>
+                            {{ price_display(prices.kit) }}
                             <button type="button" class="btn btn-primary" onclick="selectProduct('kit')">{{ t.select_btn
                                 }}</button>
                         </div>
@@ -224,11 +240,7 @@
                         <h3>{{ t.pack2_name }}</h3>
                         <p>{{ t.pack2_desc }}</p>
                         <div class="price-row">
-                            {% if prices.pack2 %}
-                            <span class="price">{{ prices.pack2 }} {{ prices.currency }}</span>
-                            {% else %}
-                            <span class="price-badge">{{ t.price_tbd_badge }}</span>
-                            {% endif %}
+                            {{ price_display(prices.pack2) }}
                             <button type="button" class="btn btn-primary" onclick="selectProduct('pack2')">{{
                                 t.select_btn }}</button>
                         </div>
@@ -245,7 +257,7 @@
                         <h3>{{ t.pad1_name }}</h3>
                         <p>{{ t.pad1_desc }}</p>
                         <div class="price-row">
-                            <span class="price">{{ prices.pad }} {{ prices.currency }}</span>
+                            {{ price_display(prices.pad) }}
                             <button type="button" class="btn btn-primary" onclick="selectProduct('pad1')">{{
                                 t.select_btn }}</button>
                         </div>
@@ -262,7 +274,7 @@
                         <h3>{{ t.pad2_name }}</h3>
                         <p>{{ t.pad2_desc }}</p>
                         <div class="price-row">
-                            <span class="price">{{ prices.pad }} {{ prices.currency }}</span>
+                            {{ price_display(prices.pad) }}
                             <button type="button" class="btn btn-primary" onclick="selectProduct('pad2')">{{
                                 t.select_btn }}</button>
                         </div>
@@ -278,9 +290,7 @@
                     <p>{{ t.group_desc }}</p>
                 </div>
                 <div class="group-banner-action">
-                    {% if prices.group3 %}
-                    <span class="price">{{ prices.group3 }} {{ prices.currency }}</span>
-                    {% endif %}
+                    {% if prices.group3 is not none %}{{ price_display(prices.group3) }}{% endif %}
                     <button type="button" class="btn btn-primary" onclick="selectProduct('group3')">{{ t.group_cta
                         }}</button>
                 </div>
@@ -489,6 +499,7 @@
                                 <strong>{{ t.addon_threads_title }}</strong>
                                 <small>{{ t.addon_threads_sub }}</small>
                             </span>
+                            {% if prices.addon_threads is not none %}<span class="addon-price">+{{ "%02d"|format(prices.addon_threads|int) }} {{ prices.currency }}</span>{% endif %}
                         </label>
 
                         <label class="addon-option" id="addon-pad-row">
@@ -498,7 +509,16 @@
                                 <strong>{{ t.addon_pad_title }}</strong>
                                 <small>{{ t.addon_pad_sub }}</small>
                             </span>
+                            {% if prices.addon_pad is not none %}<span class="addon-price">+{{ "%02d"|format(prices.addon_pad|int) }} {{ prices.currency }}</span>{% endif %}
                         </label>
+                        <p class="price-note price-note-inline">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <polyline points="12 7 12 12 15.5 14"></polyline>
+                            </svg>
+                            <span>{{ t.price_note }}</span>
+                        </p>
                     </div>
 
                     <div class="form-row">
@@ -617,6 +637,7 @@
     </a>
 
     <footer>
+        <a href="/?lang={{ t.lang_code }}" class="brand footer-brand">BISTOURIA<span>.MA</span></a>
         <div class="social-links">
             <a href="{{ instagram }}" target="_blank" rel="noopener noreferrer">Instagram (@bistouria.ma)</a>
             <span>•</span>

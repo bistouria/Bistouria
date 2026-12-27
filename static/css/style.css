@@ -722,48 +722,42 @@ summary:focus-visible {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
+    background: #FFFFFF;
     transition: transform 0.9s var(--ease-smooth);
 }
 
 .product-card:hover .product-media>img {
-    transform: scale(1.05);
+    transform: scale(1.03);
 }
 
-/* Two-pad bundle: elegant overlapped composition (full images, no harsh crop) */
+/* Two-pad bundle: side-by-side diptych, both photos fully visible (no overlap, no crop) */
 .product-img-split {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4%;
+    padding: 0 5%;
     background: linear-gradient(135deg, var(--accent-soft) 0%, var(--accent-light) 100%);
 }
 
 .product-img-split img {
-    position: absolute;
-    width: 58%;
-    aspect-ratio: 4 / 3;
+    display: block;
+    flex: 0 0 auto;
+    width: 43.5%;
     height: auto;
-    object-fit: cover;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: #FFFFFF;
     border: 3px solid #FFFFFF;
     border-radius: 12px;
-    box-shadow: 0 10px 26px -6px rgba(15, 41, 66, 0.35);
-    transition: transform 0.7s var(--ease-smooth);
+    box-shadow: 0 10px 26px -8px rgba(15, 41, 66, 0.35);
+    transition: transform 0.6s var(--ease-smooth);
 }
 
-.product-img-split img:first-child {
-    top: 8%;
-    left: 4%;
-}
-
-.product-img-split img:last-child {
-    right: 4%;
-    bottom: 8%;
-}
-
-.product-card:hover .product-img-split img:first-child {
-    transform: translate(-4px, -4px) scale(1.03);
-}
-
-.product-card:hover .product-img-split img:last-child {
-    transform: translate(4px, 4px) scale(1.03);
+.product-card:hover .product-img-split img {
+    transform: translateY(-4px);
 }
 
 .product-body {
@@ -819,6 +813,46 @@ summary:focus-visible {
     font-weight: 800;
     letter-spacing: -0.02em;
     color: var(--primary);
+}
+
+/* Temporary pricing note (calm, reassuring) */
+.price-note {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: 100%;
+    margin-top: 18px;
+    padding: 7px 15px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(2, 132, 199, 0.18);
+    color: var(--accent-dark);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.price-note svg {
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+}
+
+.price-note-inline {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.price-note-inline svg {
+    color: var(--accent);
 }
 
 .price-badge {
@@ -1096,7 +1130,7 @@ summary:focus-visible {
     counter-increment: tech;
     position: relative;
     overflow: hidden;
-    padding: 26px 28px 28px;
+    padding: 26px 28px 34px;
     background: var(--card);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
@@ -1115,14 +1149,14 @@ summary:focus-visible {
 .technique-card::after {
     content: "0" counter(tech);
     position: absolute;
-    right: 22px;
-    bottom: 6px;
+    right: 20px;
+    bottom: 8px;
     font-family: var(--font-display);
-    font-size: 3.6rem;
+    font-size: 3rem;
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.04em;
-    color: rgba(15, 41, 66, 0.05);
+    color: rgba(15, 41, 66, 0.045);
     pointer-events: none;
 }
 
@@ -1153,7 +1187,7 @@ summary:focus-visible {
 .technique-card p {
     position: relative;
     z-index: 1;
-    max-width: 92%;
+    max-width: calc(100% - 58px);
     font-size: 0.94rem;
     color: var(--muted);
 }
@@ -1529,6 +1563,25 @@ summary:focus-visible {
     accent-color: var(--accent);
 }
 
+.addon-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.addon-price {
+    flex-shrink: 0;
+    align-self: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(2, 132, 199, 0.18);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    white-space: nowrap;
+}
+
 .addon-content strong {
     display: block;
     font-size: 0.91rem;
@@ -1812,6 +1865,11 @@ footer::before {
     height: 2px;
     background: linear-gradient(90deg, transparent, #38BDF8, transparent);
     transform: translateX(-50%);
+}
+
+.footer-brand {
+    margin-bottom: 16px;
+    font-size: 1.24rem;
 }
 
 .social-links {
@@ -2169,6 +2227,20 @@ footer::before {
 
     .price-row .btn {
         padding: 12px 18px;
+    }
+
+    .addon-option {
+        display: grid;
+        grid-template-columns: 20px minmax(0, 1fr);
+        gap: 6px 12px;
+        align-items: start;
+        padding: 13px 14px;
+    }
+
+    .addon-price {
+        grid-column: 2;
+        justify-self: start;
+        margin-top: 2px;
     }
 }
 

@@ -9,16 +9,19 @@ CONTACT_EMAIL = "bistouria.ma@gmail.com"
 SITE_URL = "https://bistouria.ma"
 
 # =========================================================
-# الأسعار المؤقتة (عدّلها هنا فقط بعد إكمال الحساب المحاسبي)
+# الأسعار — المصدر الوحيد لكل الأسعار المعروضة في الموقع
+# مؤقتاً = 0 وتُعرض بصيغة "00 DH" إلى حين وصول المخزون.
+# لإدخال السعر النهائي: غيّر الرقم هنا فقط (مثلاً "kit": 250).
+# القيمة None = إخفاء السعر وعرض شارة "Offre préférentielle".
 # =========================================================
 PRICES = {
-    "kit": 250,  # الطقم الجراحي الكامل (مؤقت)
-    "pad": 85,  # الوسادة الفردية (مؤقت)
-    "pack2": None,  # باقة وسادتين (أضف الرقم لاحقاً، مثلاً 179)
-    "group3": None,  # عرض 3 أطقم للطلبة (أضف الرقم لاحقاً)
-    "addon_threads": None,  # سعر عبوة الخيوط الإضافية (اختياري لاحقاً)
-    "addon_pad": None,  # سعر الوسادة الثانية كإضافة (اختياري لاحقاً)
-    "currency": "MAD",
+    "kit": 0,  # الطقم الجراحي الكامل (السعر المؤقت السابق: 250)
+    "pad": 0,  # الوسادة الفردية — موديل 1 و 2 (السعر المؤقت السابق: 85)
+    "pack2": 0,  # باقة وسادتين
+    "group3": 0,  # عرض 3 أطقم للطلبة
+    "addon_threads": 0,  # إضافة: عبوة الخيوط الإضافية
+    "addon_pad": 0,  # إضافة: الوسادة الثانية
+    "currency": "DH",
 }
 
 # =========================================================
@@ -96,6 +99,7 @@ CONTENT = {
         "pad2_name": "Coussinet Silicone — Modèle 2 (Multi-angles V / X)",
         "pad2_desc": "Plaies complexes, sutures d'angles et tensions asymétriques pour gagner en précision avant vos gardes et stages.",
         "price_tbd_badge": "Offre préférentielle",
+        "price_note": "Tarifs mis à jour à l'arrivée du stock",
         "select_btn": "Sélectionner",
         # Pack Groupe Étudiants
         "group_badge": "Offre Camarades & Internat",
@@ -249,6 +253,7 @@ CONTENT = {
         "pad2_name": "Silicone Pad — Model 2 (Multi-Angle V / X)",
         "pad2_desc": "Complex incisions, tight corners, and asymmetric tension to sharpen your precision before clinical shifts.",
         "price_tbd_badge": "Special bundle rate",
+        "price_note": "Prices updating with incoming stock",
         "select_btn": "Select",
         # Student Group Pack
         "group_badge": "Classmates & Dorm Offer",
