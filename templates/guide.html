@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="{{ t.lang_code }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ t.guide_meta_title }}</title>
+    <meta name="description" content="{{ t.guide_meta_desc }}">
+    <link rel="canonical" href="{{ site_url }}/guide{% if t.lang_code == 'en' %}?lang=en{% endif %}">
+    <link rel="alternate" hreflang="fr" href="{{ site_url }}/guide">
+    <link rel="alternate" hreflang="en" href="{{ site_url }}/guide?lang=en">
+    <link rel="alternate" hreflang="x-default" href="{{ site_url }}/guide">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Bistouria.ma">
+    <meta property="og:title" content="{{ t.guide_meta_title }}">
+    <meta property="og:description" content="{{ t.guide_meta_desc }}">
+    <meta property="og:url" content="{{ site_url }}/guide{% if t.lang_code == 'en' %}?lang=en{% endif %}">
+    <meta property="og:image" content="{{ url_for('static', filename='images/Pack-1.jpg', _external=True) }}">
+    <meta name="theme-color" content="#0F2942">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+    <link rel="alternate icon" href="/favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=css_version|default(1)) }}">
+    <script src="{{ url_for('static', filename='js/main.js', v=js_version|default(1)) }}" defer></script>
+    {% if meta_pixel_id %}
+    <script>
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+        document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '{{ meta_pixel_id }}');
+        fbq('track', 'PageView');
+    </script>
+    {% endif %}
+    {% if tiktok_pixel_id %}
+    <script>
+        !function (w, d, t) {
+          w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+          ttq.load('{{ tiktok_pixel_id }}');
+          ttq.page();
+        }(window, document, 'ttq');
+    </script>
+    {% endif %}
+    <style>
+        body.guide-body {
+            padding-bottom: 0;
+        }
+
+        .guide-hero {
+            padding: 72px 0 64px;
+            text-align: center;
+            color: #FFFFFF;
+            background:
+                radial-gradient(ellipse 60% 55% at 86% 8%, rgba(2, 132, 199, 0.34) 0%, transparent 62%),
+                radial-gradient(ellipse 50% 50% at 6% 96%, rgba(5, 150, 105, 0.2) 0%, transparent 62%),
+                linear-gradient(160deg, #091B2C 0%, #0F2942 55%, #163C61 100%);
+        }
+
+        .guide-hero h1 {
+            max-width: 820px;
+            margin: 0 auto 16px;
+            font-size: clamp(1.85rem, 4vw, 2.75rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+        }
+
+        .guide-hero p {
+            max-width: 660px;
+            margin: 0 auto;
+            color: #CBD5E1;
+            font-size: 1.02rem;
+        }
+
+        .guide-modules {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .guide-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 41, 66, 0.09);
+            border-radius: 18px;
+            padding: 28px 26px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .guide-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .guide-card h3 {
+            font-size: 1.2rem;
+            color: #0F2942;
+        }
+
+        .guide-indication {
+            font-size: 0.91rem;
+            color: #475569;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed rgba(15, 41, 66, 0.14);
+        }
+
+        .guide-sub-lbl {
+            font-family: var(--font-display);
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #0284C7;
+            margin-bottom: 10px;
+        }
+
+        .guide-steps {
+            list-style: none;
+            counter-reset: gstep;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .guide-steps li {
+            counter-increment: gstep;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: #1E293B;
+        }
+
+        .guide-steps li::before {
+            content: counter(gstep);
+            flex: 0 0 22px;
+            width: 22px;
+            height: 22px;
+            margin-top: 2px;
+            border-radius: 50%;
+            background: #E0F2FE;
+            color: #0369A1;
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .guide-pitfall {
+            padding: 13px 15px;
+            border-radius: 12px;
+            background: #FFFBEB;
+            border: 1px solid #FCD34D;
+            font-size: 0.86rem;
+            line-height: 1.5;
+            color: #78350F;
+        }
+
+        .guide-pitfall strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #B45309;
+            margin-bottom: 4px;
+        }
+
+        /* Interactive ECOS Checklist */
+        .ecos-box {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border: 1px solid rgba(2, 132, 199, 0.2);
+            border-radius: 20px;
+            padding: 32px 28px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .ecos-progress-bar-wrap {
+            margin-bottom: 22px;
+        }
+
+        .ecos-progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-family: var(--font-display);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #0F2942;
+        }
+
+        .ecos-track {
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            background: #E2E8F0;
+            overflow: hidden;
+        }
+
+        .ecos-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #0284C7, #059669);
+            transition: width 0.28s var(--ease-smooth);
+        }
+
+        .ecos-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ecos-check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            min-height: 52px;
+            padding: 14px 16px;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 12px;
+            cursor: pointer;
+            background: #F8FAFC;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .ecos-check-item:hover {
+            border-color: #0284C7;
+            background: #F0F9FF;
+        }
+
+        .ecos-check-item.is-checked {
+            border-color: #059669;
+            background: #ECFDF5;
+        }
+
+        .ecos-check-input {
+            flex: 0 0 20px;
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: #059669;
+        }
+
+        .ecos-check-text {
+            font-size: 0.93rem;
+            font-weight: 500;
+            color: #0F2942;
+            line-height: 1.5;
+        }
+
+        .ecos-check-item.is-checked .ecos-check-text {
+            color: #047857;
+        }
+
+        .ecos-reset-row {
+            margin-top: 18px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-ecos-reset {
+            min-height: 44px;
+            padding: 8px 16px;
+            border-radius: 9px;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #475569;
+            font-family: var(--font-display);
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-ecos-reset:hover {
+            border-color: #0F2942;
+            color: #0F2942;
+        }
+
+        @media (max-width: 820px) {
+            .guide-modules {
+                grid-template-columns: 1fr;
+            }
+
+            .guide-card,
+            .ecos-box {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body class="guide-body">
+    <header>
+        <div class="container nav-inner">
+            <a href="/?lang={{ t.lang_code }}" class="brand">BISTOURIA<span>.MA</span></a>
+            <div class="nav-actions">
+                <a href="/guide{% if t.lang_code == 'fr' %}?lang=en{% else %}?lang=fr{% endif %}" class="lang-btn">{{ t.switch_label }}</a>
+                <a href="/?lang={{ t.lang_code }}#order-form" class="btn btn-primary nav-order-cta">{{ t.cta_primary }}</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="guide-hero">
+        <div class="container">
+            <span class="badge">{{ t.guide_badge }}</span>
+            <h1>{{ t.guide_title }}</h1>
+            <p>{{ t.guide_sub }}</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="guide-modules">
+                <!-- 1. Point simple séparé -->
+                <article class="guide-card">
+                    <div class="guide-card-top">
+                        <h3>1. {{ t.technique_simple_name }}</h3>
+                        <span class="level-badge level-beginner">{{ t.level_beginner }}</span>
+                    </div>
+                    <p class="guide-indication">{{ t.guide_t1_indication }}</p>
+                    <div class="guide-sub-lbl">{{ t.guide_steps_lbl }}</div>
+                    <ol class="guide-steps">
+                        {% for step in t.guide_t1_steps %}
+                        <li><span>{{ step }}</span></li>
+                        {% endfor %}
+                    </ol>
+                    <div class="guide-pitfall">
+                        <strong>⚠ {{ t.guide_pitfall_lbl }}</strong>
+                        <span>{{ t.guide_t1_pitfall }}</span>
+                    </div>
+                </article>
+
+                <!-- 2. Point de Blair-Donati -->
+                <article class="guide-card">
+                    <div class="guide-card-top">
+                        <h3>2. {{ t.technique_blair_name }}</h3>
+                        <span class="level-badge level-advanced">{{ t.level_advanced }}</span>
+                    </div>
+                    <p class="guide-indication">{{ t.guide_t2_indication }}</p>
+                    <div class="guide-sub-lbl">{{ t.guide_steps_lbl }}</div>
+                    <ol class="guide-steps">
+                        {% for step in t.guide_t2_steps %}
+                        <li><span>{{ step }}</span></li>
+                        {% endfor %}
+                    </ol>
+                    <div class="guide-pitfall">
+                        <strong>⚠ {{ t.guide_pitfall_lbl }}</strong>
+                        <span>{{ t.guide_t2_pitfall }}</span>
+                    </div>
+                </article>
+
+                <!-- 3. Surjet continu -->
+                <article class="guide-card">
+                    <div class="guide-card-top">
+                        <h3>3. {{ t.technique_continuous_name }}</h3>
+                        <span class="level-badge level-intermediate">{{ t.level_intermediate }}</span>
+                    </div>
+                    <p class="guide-indication">{{ t.guide_t3_indication }}</p>
+                    <div class="guide-sub-lbl">{{ t.guide_steps_lbl }}</div>
+                    <ol class="guide-steps">
+                        {% for step in t.guide_t3_steps %}
+                        <li><span>{{ step }}</span></li>
+                        {% endfor %}
+                    </ol>
+                    <div class="guide-pitfall">
+                        <strong>⚠ {{ t.guide_pitfall_lbl }}</strong>
+                        <span>{{ t.guide_t3_pitfall }}</span>
+                    </div>
+                </article>
+
+                <!-- 4. Nœud de chirurgien -->
+                <article class="guide-card">
+                    <div class="guide-card-top">
+                        <h3>4. {{ t.technique_knot_name }}</h3>
+                        <span class="level-badge level-intermediate">{{ t.level_intermediate }}</span>
+                    </div>
+                    <p class="guide-indication">{{ t.guide_t4_indication }}</p>
+                    <div class="guide-sub-lbl">{{ t.guide_steps_lbl }}</div>
+                    <ol class="guide-steps">
+                        {% for step in t.guide_t4_steps %}
+                        <li><span>{{ step }}</span></li>
+                        {% endfor %}
+                    </ol>
+                    <div class="guide-pitfall">
+                        <strong>⚠ {{ t.guide_pitfall_lbl }}</strong>
+                        <span>{{ t.guide_t4_pitfall }}</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checklist interactive ECOS (localStorage via main.js) -->
+    <section class="section section-alt" aria-labelledby="checklist-heading">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-eyebrow">{{ t.guide_checklist_eyebrow }}</span>
+                <h2 id="checklist-heading">{{ t.guide_checklist_title }}</h2>
+                <p>{{ t.guide_checklist_sub }}</p>
+            </div>
+
+            <div id="ecos-checklist" class="ecos-box">
+                <div class="ecos-progress-bar-wrap">
+                    <div class="ecos-progress-meta">
+                        <span>{{ t.guide_checklist_progress }}</span>
+                        <span id="ecos-progress-count">0 / {{ t.guide_checklist_items | length }}</span>
+                    </div>
+                    <div class="ecos-track" aria-hidden="true">
+                        <div id="ecos-progress-bar" class="ecos-fill"></div>
+                    </div>
+                </div>
+
+                <div class="ecos-list">
+                    {% for item in t.guide_checklist_items %}
+                    <label class="ecos-check-item">
+                        <input type="checkbox" class="ecos-check-input" value="skill_{{ loop.index }}">
+                        <span class="ecos-check-text">{{ item }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+
+                <div class="ecos-reset-row">
+                    <button type="button" id="ecos-reset-btn" class="btn-ecos-reset">{{ t.guide_checklist_reset }}</button>
+                </div>
+            </div>
+
+            <div class="group-banner" style="max-width: 820px; margin: 34px auto 0;">
+                <div class="group-banner-text">
+                    <h3>{{ t.guide_cta_title }}</h3>
+                    <p>{{ t.guide_cta_sub }}</p>
+                </div>
+                <div class="group-banner-action">
+                    <a href="/?lang={{ t.lang_code }}#order-form" class="btn btn-primary">{{ t.guide_cta_btn }}</a>
+                </div>
+            </div>
+
+            <p class="edu-notice" style="max-width: 820px;">
+                <svg class="edu-notice-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <line x1="12" y1="10" x2="12" y2="16"></line>
+                    <circle cx="12" cy="7.2" r="0.6" fill="currentColor"></circle>
+                </svg>
+                <span>{{ t.edu_notice }}</span>
+            </p>
+        </div>
+    </section>
+
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="{{ t.back_to_top_label }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <footer>
+        <a href="/?lang={{ t.lang_code }}" class="brand footer-brand">BISTOURIA<span>.MA</span></a>
+        <div class="social-links">
+            <a href="/?lang={{ t.lang_code }}">{{ t.track_back_store }}</a>
+            <span>•</span>
+            <a href="/suivi{% if t.lang_code == 'en' %}?lang=en{% endif %}">{{ t.footer_track_link }}</a>
+            <span>•</span>
+            <a href="/politique{% if t.lang_code == 'en' %}?lang=en{% endif %}">{{ t.footer_policy_link }}</a>
+            <span>•</span>
+            <a href="{{ instagram }}" target="_blank" rel="noopener noreferrer">Instagram (@bistouria.ma)</a>
+            <span>•</span>
+            <a href="mailto:{{ email }}">{{ email }}</a>
+        </div>
+        <p>© 2026 Bistouria.ma — {{ t.footer_note }}</p>
+    </footer>
+</body>
+
+</html>

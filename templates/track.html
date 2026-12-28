@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="{{ t.lang_code }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ t.track_meta_title }}</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0F2942">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+    <link rel="alternate icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=css_version|default(1)) }}">
+    <style>
+        body.track-body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 0;
+            background: linear-gradient(180deg, #F8FAFC 0%, #EEF4FA 100%);
+        }
+
+        .track-hero {
+            padding: 56px 0 44px;
+            text-align: center;
+            color: #FFFFFF;
+            background:
+                radial-gradient(ellipse 60% 55% at 86% 8%, rgba(2, 132, 199, 0.34) 0%, transparent 62%),
+                linear-gradient(160deg, #091B2C 0%, #0F2942 55%, #163C61 100%);
+        }
+
+        .track-hero h1 {
+            font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin-bottom: 10px;
+        }
+
+        .track-hero p {
+            max-width: 560px;
+            margin: 0 auto;
+            color: #CBD5E1;
+            font-size: 0.98rem;
+        }
+
+        .track-main {
+            flex: 1;
+            padding: 36px 0 64px;
+        }
+
+        .track-card {
+            max-width: 660px;
+            margin: 0 auto 24px;
+            padding: 32px 28px;
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 41, 66, 0.09);
+            border-radius: 20px;
+            box-shadow: 0 12px 32px -10px rgba(15, 41, 66, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .track-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0F2942, #0284C7 55%, #059669);
+        }
+
+        .track-form-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .track-input-ref {
+            text-transform: uppercase;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .track-error {
+            margin-top: 16px;
+            padding: 13px 16px;
+            border-radius: 12px;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .track-result-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 18px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .track-ref-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #E0F2FE;
+            color: #0369A1;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.9rem;
+            font-weight: 800;
+        }
+
+        .track-date {
+            font-size: 0.84rem;
+            color: #64748B;
+            font-weight: 500;
+        }
+
+        /* 4-Step Clinical Progress Stepper */
+        .stepper {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            list-style: none;
+            margin: 8px 0 28px;
+            padding: 0;
+        }
+
+        .step-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .step-item:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 18px;
+            left: calc(50% + 22px);
+            width: calc(100% - 36px);
+            height: 3px;
+            background: #E2E8F0;
+            border-radius: 2px;
+        }
+
+        .step-item.step-done:not(:last-child)::after {
+            background: #059669;
+        }
+
+        .step-dot {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 800;
+            background: #F8FAFC;
+            border: 2px solid #CBD5E1;
+            color: #64748B;
+        }
+
+        .step-done .step-dot {
+            background: #059669;
+            border-color: #059669;
+            color: #FFFFFF;
+        }
+
+        .step-active .step-dot {
+            background: #E0F2FE;
+            border-color: #0284C7;
+            color: #0284C7;
+            box-shadow: 0 0 0 5px rgba(2, 132, 199, 0.16);
+        }
+
+        .step-label {
+            font-family: var(--font-display);
+            font-size: 0.83rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #64748B;
+        }
+
+        .step-done .step-label {
+            color: #059669;
+        }
+
+        .step-active .step-label {
+            color: #0F2942;
+        }
+
+        .track-cancelled-box {
+            margin-bottom: 22px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+        }
+
+        .track-cancelled-box strong {
+            display: block;
+            font-family: var(--font-display);
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 580px) {
+            .track-card {
+                padding: 26px 18px;
+            }
+
+            .track-form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .stepper {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .step-item {
+                flex-direction: row;
+                text-align: left;
+                gap: 14px;
+            }
+
+            .step-item:not(:last-child)::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="track-body">
+    <header>
+        <div class="container nav-inner">
+            <a href="/?lang={{ t.lang_code }}" class="brand">BISTOURIA<span>.MA</span></a>
+            <div class="nav-actions">
+                <a href="/suivi{% if t.lang_code == 'fr' %}?lang=en{% else %}?lang=fr{% endif %}" class="lang-btn">{{ t.switch_label }}</a>
+                <a href="/?lang={{ t.lang_code }}" class="btn btn-primary nav-order-cta">{{ t.track_back_store }}</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="track-hero">
+        <div class="container">
+            <span class="badge">{{ t.track_badge }}</span>
+            <h1>{{ t.track_title }}</h1>
+            <p>{{ t.track_sub }}</p>
+        </div>
+    </section>
+
+    <main class="track-main">
+        <div class="container">
+            <section class="track-card" aria-label="{{ t.track_title }}">
+                <form method="post" action="{{ url_for('track_order', lang=t.lang_code) if t.lang_code == 'en' else url_for('track_order') }}">
+                    <input type="hidden" name="lang" value="{{ t.lang_code }}">
+                    <div class="track-form-grid">
+                        <div class="form-group">
+                            <label for="order_ref">{{ t.track_ref_label }}</label>
+                            <input type="text" id="order_ref" name="order_ref" class="track-input-ref"
+                                value="{{ submitted_ref }}" placeholder="{{ t.track_ref_ph }}" autocomplete="off" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone_last4">{{ t.track_last4_label }}</label>
+                            <input type="text" id="phone_last4" name="phone_last4" inputmode="numeric"
+                                maxlength="4" pattern="[0-9]{4}" placeholder="{{ t.track_last4_ph }}" autocomplete="off"
+                                {% if submitted_ref %}autofocus{% endif %} required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-full">{{ t.track_submit_btn }}</button>
+                </form>
+
+                {% if lookup_error %}
+                <div class="track-error" role="alert">{{ lookup_error }}</div>
+                {% endif %}
+            </section>
+
+            {% if tracked_order %}
+            <section class="track-card" aria-label="{{ t.track_result_title }}">
+                <div class="track-result-head">
+                    <span class="track-ref-pill">{{ tracked_order.order_ref }}</span>
+                    <span class="track-date">{{ t.track_date_lbl }} : {{ tracked_order.created_display }}</span>
+                </div>
+
+                {% if tracked_order.is_cancelled %}
+                <div class="track-cancelled-box" role="status">
+                    <strong>{{ t.track_cancelled_badge }}</strong>
+                    <p>{{ t.track_cancelled_note }}</p>
+                </div>
+                {% else %}
+                <ol class="stepper" aria-label="Progression de la commande">
+                    {% for step in tracked_order.steps %}
+                    <li class="step-item step-{{ step.state }}">
+                        <span class="step-dot" aria-hidden="true">
+                            {% if step.state == 'done' %}✓{% else %}{{ loop.index }}{% endif %}
+                        </span>
+                        <span class="step-label">{{ step.label }}</span>
+                    </li>
+                    {% endfor %}
+                </ol>
+                {% endif %}
+
+                <div class="order-summary" style="margin: 0;">
+                    <div class="order-summary-title">{{ t.track_result_title }}</div>
+                    <div class="summary-row">
+                        <span>{{ t.summary_product_lbl }} :</span>
+                        <strong>{{ tracked_order.product_label }}</strong>
+                    </div>
+                    {% if tracked_order.addons_list %}
+                    <div class="summary-row">
+                        <span>{{ t.summary_addons_lbl }} :</span>
+                        <strong>{{ tracked_order.addons_list | join(' + ') }}</strong>
+                    </div>
+                    {% endif %}
+                    <div class="summary-row">
+                        <span>{{ t.wa_city }} :</span>
+                        <strong>{{ tracked_order.city }}</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>{{ t.track_total_lbl }} :</span>
+                        <strong>{{ tracked_order.amount }} MAD</strong>
+                    </div>
+                </div>
+            </section>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer>
+        <a href="/?lang={{ t.lang_code }}" class="brand footer-brand">BISTOURIA<span>.MA</span></a>
+        <div class="social-links">
+            <a href="/?lang={{ t.lang_code }}">{{ t.track_back_store }}</a>
+            <span>•</span>
+            <a href="/guide{% if t.lang_code == 'en' %}?lang=en{% endif %}">{{ t.footer_guide_link }}</a>
+            <span>•</span>
+            <a href="/politique{% if t.lang_code == 'en' %}?lang=en{% endif %}">{{ t.footer_policy_link }}</a>
+            <span>•</span>
+            <a href="{{ instagram }}" target="_blank" rel="noopener noreferrer">Instagram (@bistouria.ma)</a>
+            <span>•</span>
+            <a href="mailto:{{ email }}">{{ email }}</a>
+        </div>
+        <p>© 2026 Bistouria.ma — {{ t.footer_note }}</p>
+    </footer>
+</body>
+
+</html>

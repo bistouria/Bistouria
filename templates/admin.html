@@ -23,7 +23,7 @@
         }
 
         .admin-container {
-            max-width: 1240px;
+            max-width: 1260px;
             margin: 0 auto;
             padding: 32px 20px 56px;
             width: 100%;
@@ -94,7 +94,7 @@
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 16px;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
         }
 
         .kpi-card {
@@ -144,6 +144,213 @@
             margin-top: 6px;
             font-size: 0.82rem;
             color: #64748B;
+        }
+
+        /* Inventaire & Statistiques Grid */
+        .ops-section-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0F2942;
+            margin-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ops-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.45fr;
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+
+        .ops-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 2px 8px rgba(15, 41, 66, 0.04);
+        }
+
+        .ops-card-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .ops-card-head h2 {
+            font-size: 1.02rem;
+            color: #0F2942;
+        }
+
+        .low-stock-alert {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #FEF3C7;
+            border: 1px solid #F59E0B;
+            color: #92400E;
+            font-family: var(--font-display);
+            font-size: 0.74rem;
+            font-weight: 800;
+        }
+
+        .inv-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px dashed #E2E8F0;
+        }
+
+        .inv-row:last-of-type {
+            border-bottom: 0;
+        }
+
+        .inv-info strong {
+            display: block;
+            font-size: 0.89rem;
+            color: #0F2942;
+        }
+
+        .stock-badge {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .stock-ok {
+            background: #D1FAE5;
+            color: #047857;
+        }
+
+        .stock-low {
+            background: #FEF3C7;
+            border: 1px solid #FCD34D;
+            color: #B45309;
+        }
+
+        .stock-out {
+            background: #FEE2E2;
+            border: 1px solid #FECACA;
+            color: #B91C1C;
+        }
+
+        .inv-input {
+            width: 84px;
+            padding: 8px 10px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 8px;
+            font-family: var(--font-display);
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-align: center;
+            color: #0F2942;
+        }
+
+        .btn-inv-save {
+            margin-top: 14px;
+            width: 100%;
+            min-height: 42px;
+            padding: 10px 16px;
+            background: #0F2942;
+            color: #FFFFFF;
+            font-size: 0.86rem;
+            border-radius: 9px;
+        }
+
+        .btn-inv-save:hover {
+            background: #0284C7;
+        }
+
+        /* Pure-CSS Analytics */
+        .analytics-rates {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .rate-box {
+            padding: 12px;
+            border-radius: 10px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+        }
+
+        .rate-box span {
+            display: block;
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: #64748B;
+            text-transform: uppercase;
+        }
+
+        .rate-box strong {
+            display: block;
+            margin-top: 4px;
+            font-family: var(--font-display);
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: #0F2942;
+        }
+
+        .rate-box small {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.72rem;
+            color: #64748B;
+        }
+
+        .bar-group {
+            margin-top: 12px;
+        }
+
+        .bar-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.81rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 5px;
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 9px;
+            background: #E2E8F0;
+            border-radius: 999px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0284C7, #059669);
+            border-radius: 999px;
+        }
+
+        .bar-fill-tangier {
+            height: 100%;
+            background: #0284C7;
+        }
+
+        .bar-fill-other {
+            height: 100%;
+            background: #059669;
         }
 
         /* Filter bar */
@@ -245,23 +452,23 @@
             width: 100%;
             border-collapse: collapse;
             text-align: left;
-            font-size: 0.89rem;
+            font-size: 0.88rem;
         }
 
         .orders-table th {
             background: #0F2942;
             color: #FFFFFF;
             font-family: var(--font-display);
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            padding: 13px 16px;
+            padding: 13px 15px;
             white-space: nowrap;
         }
 
         .orders-table td {
-            padding: 14px 16px;
+            padding: 14px 15px;
             border-bottom: 1px solid #E2E8F0;
             vertical-align: top;
         }
@@ -270,17 +477,22 @@
             background: #F8FAFC;
         }
 
-        .order-id {
-            font-family: var(--font-display);
+        .order-ref-code {
+            display: inline-block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.8rem;
             font-weight: 800;
-            color: #0F2942;
+            color: #0369A1;
+            background: #E0F2FE;
+            padding: 2px 7px;
+            border-radius: 5px;
         }
 
         .order-date {
             display: block;
-            font-size: 0.78rem;
+            font-size: 0.77rem;
             color: #64748B;
-            margin-top: 3px;
+            margin-top: 4px;
             white-space: nowrap;
         }
 
@@ -346,6 +558,11 @@
             color: #3730A3;
         }
 
+        .status-en_livraison {
+            background: #FEF3C7;
+            color: #B45309;
+        }
+
         .status-livre {
             background: #D1FAE5;
             color: #059669;
@@ -354,6 +571,13 @@
         .status-annule {
             background: #FEE2E2;
             color: #B91C1C;
+        }
+
+        .row-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            align-items: flex-start;
         }
 
         .status-form {
@@ -389,20 +613,48 @@
             background: #0369A1;
         }
 
+        .btn-slip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 7px;
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            color: #0F2942;
+            font-family: var(--font-display);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-slip:hover {
+            background: #E0F2FE;
+            border-color: #0284C7;
+            color: #0369A1;
+        }
+
         .empty-state {
             padding: 48px 24px;
             text-align: center;
             color: #64748B;
         }
 
-        @media (max-width: 960px) {
-            .kpi-grid {
+        @media (max-width: 980px) {
+            .kpi-grid,
+            .analytics-rates {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .ops-grid {
+                grid-template-columns: 1fr;
             }
         }
 
         @media (max-width: 560px) {
-            .kpi-grid {
+            .kpi-grid,
+            .analytics-rates {
                 grid-template-columns: 1fr;
             }
 
@@ -418,6 +670,7 @@
         <div class="container nav-inner">
             <a href="/admin" class="brand">BISTOURIA<span>.MA</span></a>
             <div class="nav-actions">
+                <a href="/suivi" target="_blank" rel="noopener noreferrer" class="lang-btn">Page Suivi</a>
                 <a href="/" target="_blank" rel="noopener noreferrer" class="lang-btn">Boutique</a>
                 <form method="post" action="{{ url_for('admin_logout') }}" style="display: inline;">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -464,11 +717,129 @@
             </article>
         </section>
 
+        <!-- Section Inventaire & Statistiques -->
+        <section id="inventaire" aria-labelledby="ops-heading">
+            <h2 id="ops-heading" class="ops-section-title">
+                <span>Inventaire &amp; Statistiques</span>
+                {% if inventory.low_stock_count > 0 %}
+                <span class="low-stock-alert">
+                    Alerte stock faible : {{ inventory.low_stock_count }} article(s) ≤ {{ low_stock_threshold }} unités
+                </span>
+                {% endif %}
+            </h2>
+
+            <div class="ops-grid">
+                <!-- Stock editable -->
+                <article class="ops-card">
+                    <div class="ops-card-head">
+                        <h2>Stock disponible</h2>
+                        <span style="font-size: 0.78rem; color: #64748B;">Seuil alerte ≤ {{ low_stock_threshold }}</span>
+                    </div>
+                    <form method="post" action="{{ url_for('admin_update_inventory') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        {% for item in inventory["items"] %}
+                        <div class="inv-row">
+                            <div class="inv-info">
+                                <strong>{{ item.label }}</strong>
+                                {% if item.is_out %}
+                                <span class="stock-badge stock-out">Rupture (0)</span>
+                                {% elif item.is_low %}
+                                <span class="stock-badge stock-low">Stock faible (≤ {{ low_stock_threshold }})</span>
+                                {% else %}
+                                <span class="stock-badge stock-ok">En stock</span>
+                                {% endif %}
+                            </div>
+                            <input type="number" name="stock_{{ item.key }}" value="{{ item.qty }}"
+                                min="0" max="100000" class="inv-input" aria-label="Stock {{ item.label }}" required>
+                        </div>
+                        {% endfor %}
+                        <button type="submit" class="btn btn-inv-save">Mettre à jour le stock</button>
+                    </form>
+                </article>
+
+                <!-- Analytics pure CSS -->
+                <article class="ops-card">
+                    <div class="ops-card-head">
+                        <h2>Performance &amp; Répartition des ventes</h2>
+                        <span style="font-size: 0.78rem; color: #64748B;">Calcul en direct depuis SQLite</span>
+                    </div>
+
+                    <div class="analytics-rates">
+                        <div class="rate-box">
+                            <span>Confirmation</span>
+                            <strong>{{ analytics.confirmation_rate }}%</strong>
+                            <small>{{ analytics.confirmed_pipeline }} / {{ analytics.total }}</small>
+                        </div>
+                        <div class="rate-box">
+                            <span>Livraison</span>
+                            <strong style="color: #059669;">{{ analytics.delivery_rate }}%</strong>
+                            <small>{{ analytics.delivered_count }} livrée(s)</small>
+                        </div>
+                        <div class="rate-box">
+                            <span>Annulation</span>
+                            <strong style="color: #B91C1C;">{{ analytics.cancellation_rate }}%</strong>
+                            <small>{{ analytics.cancelled_count }} annulée(s)</small>
+                        </div>
+                        <div class="rate-box">
+                            <span>CA Validé</span>
+                            <strong style="color: #0284C7;">{{ analytics.validated_revenue }} MAD</strong>
+                            <small>Confirmé + Livré</small>
+                        </div>
+                    </div>
+
+                    <div class="bar-group" style="margin-bottom: 16px;">
+                        <div class="bar-head">
+                            <span>Tanger ({{ analytics.tangier_count }} • {{ analytics.tangier_pct }}%)</span>
+                            <span>Autres villes ({{ analytics.other_cities_count }} • {{ analytics.other_cities_pct }}%)</span>
+                        </div>
+                        <div class="bar-track" role="img" aria-label="Répartition Tanger vs Autres villes">
+                            <div class="bar-fill-tangier" style="width: {{ analytics.tangier_pct }}%;"></div>
+                            <div class="bar-fill-other" style="width: {{ analytics.other_cities_pct }}%;"></div>
+                        </div>
+                    </div>
+
+                    <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: #64748B; margin-bottom: 6px;">
+                        Packs les plus commandés (hors annulées)
+                    </div>
+                    {% for pack in analytics.top_packs %}
+                    <div class="bar-group">
+                        <div class="bar-head">
+                            <span>{{ pack.label }}</span>
+                            <span>{{ pack.count }} cmd ({{ pack.share_pct }}%)</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: {{ pack.bar_pct }}%;"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: #64748B; margin: 18px 0 6px;">
+                        Sources d'acquisition (UTM)
+                    </div>
+                    {% if analytics.utm_sources %}
+                    {% for src in analytics.utm_sources %}
+                    <div class="bar-group">
+                        <div class="bar-head">
+                            <span>{{ src.label }}</span>
+                            <span>{{ src.count }} cmd ({{ src.share_pct }}%)</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill-tangier" style="width: {{ src.bar_pct }}%;"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <p style="font-size: 0.82rem; color: #64748B;">Aucune donnée d'acquisition enregistrée pour le moment.</p>
+                    {% endif %}
+                </article>
+            </div>
+        </section>
+
         <!-- Barre de recherche & filtrage -->
         <section class="filter-card" aria-label="Filtres">
             <form method="get" action="{{ url_for('admin_dashboard') }}" class="filter-form">
                 <input type="search" name="q" value="{{ search_query }}" class="filter-input"
-                    placeholder="Rechercher par nom, téléphone ou ville…">
+                    placeholder="Rechercher par référence, nom, téléphone ou ville…">
                 <select name="status" class="filter-select" aria-label="Filtrer par statut">
                     <option value="" {% if not status_filter %}selected{% endif %}>Tous les statuts</option>
                     {% for code, label in status_labels.items() %}
@@ -493,26 +864,31 @@
                 <table class="orders-table">
                     <thead>
                         <tr>
-                            <th># / Date</th>
+                            <th>Réf / Date</th>
                             <th>Client</th>
                             <th>Ville &amp; Réception</th>
                             <th>Produit &amp; Options</th>
                             <th>Montant</th>
                             <th>Statut</th>
-                            <th>Mise à jour</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for order in orders %}
                         <tr>
                             <td>
-                                <span class="order-id">#{{ order.id }}</span>
-                                <span class="order-date">{{ order.created_display }}</span>
+                                <span class="order-ref-code">{{ order.order_ref }}</span>
+                                <span class="order-date">#{{ order.id }} • {{ order.created_display }}</span>
                             </td>
                             <td>
                                 <span class="client-name">{{ order.name }}</span>
                                 <a href="tel:{{ order.phone }}" class="client-phone">{{ order.phone }}</a>
                                 <br><span class="meta-pill">{{ order.lang|upper }}</span>
+                                {% if order.utm_source %}
+                                <span class="meta-pill" style="background: #E0F2FE; color: #0369A1;">
+                                    UTM: {{ order.utm_source }}{% if order.utm_campaign %} / {{ order.utm_campaign }}{% endif %}
+                                </span>
+                                {% endif %}
                             </td>
                             <td>
                                 <strong>{{ order.city }}</strong><br>
@@ -533,17 +909,22 @@
                                 </span>
                             </td>
                             <td>
-                                <form method="post" action="{{ url_for('admin_update_order_status', order_id=order.id) }}" class="status-form">
-                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-                                    <input type="hidden" name="next_status" value="{{ status_filter }}">
-                                    <input type="hidden" name="next_q" value="{{ search_query }}">
-                                    <select name="status" class="status-select" aria-label="Changer le statut de la commande #{{ order.id }}">
-                                        {% for code, label in status_labels.items() %}
-                                        <option value="{{ code }}" {% if order.status == code %}selected{% endif %}>{{ label }}</option>
-                                        {% endfor %}
-                                    </select>
-                                    <button type="submit" class="btn-status-save">OK</button>
-                                </form>
+                                <div class="row-actions">
+                                    <form method="post" action="{{ url_for('admin_update_order_status', order_id=order.id) }}" class="status-form">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                        <input type="hidden" name="next_status" value="{{ status_filter }}">
+                                        <input type="hidden" name="next_q" value="{{ search_query }}">
+                                        <select name="status" class="status-select" aria-label="Changer le statut de la commande #{{ order.id }}">
+                                            {% for code, label in status_labels.items() %}
+                                            <option value="{{ code }}" {% if order.status == code %}selected{% endif %}>{{ label }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <button type="submit" class="btn-status-save">OK</button>
+                                    </form>
+                                    <a href="{{ url_for('admin_order_slip', order_id=order.id) }}" target="_blank" rel="noopener noreferrer" class="btn-slip">
+                                        Bon de livraison
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                         {% endfor %}
