@@ -24,6 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=css_version) }}">
+    <script src="{{ url_for('static', filename='js/main.js', v=js_version) }}" defer></script>
 </head>
 
 <body>
@@ -226,7 +227,7 @@
                         <p>{{ t.kit_desc }}</p>
                         <div class="price-row">
                             {{ price_display(prices.kit) }}
-                            <button type="button" class="btn btn-primary" onclick="selectProduct('kit')">{{ t.select_btn
+                            <button type="button" class="btn btn-primary" data-select-product="kit">{{ t.select_btn
                                 }}</button>
                         </div>
                     </div>
@@ -243,7 +244,7 @@
                         <p>{{ t.pack2_desc }}</p>
                         <div class="price-row">
                             {{ price_display(prices.pack2) }}
-                            <button type="button" class="btn btn-primary" onclick="selectProduct('pack2')">{{
+                            <button type="button" class="btn btn-primary" data-select-product="pack2">{{
                                 t.select_btn }}</button>
                         </div>
                     </div>
@@ -260,7 +261,7 @@
                         <p>{{ t.pad1_desc }}</p>
                         <div class="price-row">
                             {{ price_display(prices.pad) }}
-                            <button type="button" class="btn btn-primary" onclick="selectProduct('pad1')">{{
+                            <button type="button" class="btn btn-primary" data-select-product="pad1">{{
                                 t.select_btn }}</button>
                         </div>
                     </div>
@@ -277,7 +278,7 @@
                         <p>{{ t.pad2_desc }}</p>
                         <div class="price-row">
                             {{ price_display(prices.pad) }}
-                            <button type="button" class="btn btn-primary" onclick="selectProduct('pad2')">{{
+                            <button type="button" class="btn btn-primary" data-select-product="pad2">{{
                                 t.select_btn }}</button>
                         </div>
                     </div>
@@ -293,7 +294,7 @@
                 </div>
                 <div class="group-banner-action">
                     {% if prices.group3 is not none %}{{ price_display(prices.group3) }}{% endif %}
-                    <button type="button" class="btn btn-primary" onclick="selectProduct('group3')">{{ t.group_cta
+                    <button type="button" class="btn btn-primary" data-select-product="group3">{{ t.group_cta
                         }}</button>
                 </div>
             </div>
@@ -317,7 +318,7 @@
                         <h4>{{ t.comparison_ideal_label }}</h4>
                         <p>{{ t.comparison_single_ideal }}</p>
                     </div>
-                    <button type="button" class="btn comparison-btn" onclick="selectProduct('pad1')">{{
+                    <button type="button" class="btn comparison-btn" data-select-product="pad1">{{
                         t.comparison_choose }}</button>
                 </article>
 
@@ -332,7 +333,7 @@
                         <h4>{{ t.comparison_ideal_label }}</h4>
                         <p>{{ t.comparison_kit_ideal }}</p>
                     </div>
-                    <button type="button" class="btn comparison-btn" onclick="selectProduct('kit')">{{
+                    <button type="button" class="btn comparison-btn" data-select-product="kit">{{
                         t.comparison_choose }}</button>
                 </article>
 
@@ -346,7 +347,7 @@
                         <h4>{{ t.comparison_ideal_label }}</h4>
                         <p>{{ t.comparison_bundle_ideal }}</p>
                     </div>
-                    <button type="button" class="btn comparison-btn" onclick="selectProduct('pack2')">{{
+                    <button type="button" class="btn comparison-btn" data-select-product="pack2">{{
                         t.comparison_choose }}</button>
                 </article>
             </div>
@@ -465,7 +466,7 @@
                     <p>{{ t.form_sub }}</p>
                 </div>
 
-                <form id="order-form" onsubmit="sendWhatsAppOrder(event)"
+                <form id="order-form"
                     data-whatsapp="{{ whatsapp }}"
                     data-wa-greeting="{{ t.wa_greeting }}"
                     data-wa-name="{{ t.wa_name }}"
@@ -589,7 +590,7 @@
                             <strong>{{ t.nudge_title }}</strong>
                             <p>{{ t.nudge_text }}</p>
                         </div>
-                        <button type="button" class="btn btn-nudge" onclick="upgradeToPack2()">{{ t.nudge_btn
+                        <button type="button" id="upgrade-pack2-btn" class="btn btn-nudge">{{ t.nudge_btn
                             }}</button>
                     </div>
 
@@ -651,210 +652,6 @@
         </div>
         <p>© 2026 Bistouria.ma — {{ t.footer_note }}</p>
     </footer>
-
-    <script>
-        const orderForm = document.getElementById('order-form');
-        const {
-            whatsapp,
-            waGreeting,
-            waName,
-            waPhone,
-            waCity,
-            waProduct,
-            waAddons,
-            waDelivery,
-            summaryDeliveryPending,
-            summaryDeliveryCod
-        } = orderForm.dataset;
-
-        const productSelect = document.getElementById('product');
-        const citySelect = document.getElementById('city');
-        const addonPadRow = document.getElementById('addon-pad-row');
-        const addonPadCheckbox = document.getElementById('addon-pad');
-        const addonCheckboxes = document.querySelectorAll('.addon-checkbox');
-        const tangierBox = document.getElementById('tangier-delivery-box');
-        const otherCityNote = document.getElementById('other-city-note');
-        const upgradeNudge = document.getElementById('pad-upgrade-nudge');
-        const tangierRadios = document.querySelectorAll('input[name="tangier_mode"]');
-
-        const summaryProductEl = document.getElementById('summary-product');
-        const summaryAddonsRow = document.getElementById('summary-addons-row');
-        const summaryAddonsEl = document.getElementById('summary-addons');
-        const summaryDeliveryEl = document.getElementById('summary-delivery');
-
-        function getSelectedAddons() {
-            const selected = [];
-            addonCheckboxes.forEach((cb) => {
-                if (cb.checked && !cb.closest('.addon-option').classList.contains('is-hidden')) {
-                    selected.push(cb.dataset.label);
-                }
-            });
-            return selected;
-        }
-
-        function getDeliveryLabel() {
-            const cityVal = citySelect.value;
-            if (!cityVal) return summaryDeliveryPending;
-            if (cityVal === 'Tanger') {
-                const checkedRadio = document.querySelector('input[name="tangier_mode"]:checked');
-                return checkedRadio ? checkedRadio.dataset.label : summaryDeliveryCod;
-            }
-            return summaryDeliveryCod;
-        }
-
-        function updateOrderUX() {
-            const productVal = productSelect.value;
-            const cityVal = citySelect.value;
-
-            // 1. إظهار أو إخفاء خيار الوسادة الثانية لتجنب التكرار مع باقة الوسادتين والمجموعات
-            const allowExtraPad = (productVal === 'kit' || productVal === 'pad1' || productVal === 'pad2');
-            addonPadRow.classList.toggle('is-hidden', !allowExtraPad);
-            if (!allowExtraPad) {
-                addonPadCheckbox.checked = false;
-            }
-
-            // 2. منطق التوصيل الذكي حسب المدينة
-            const isTangier = (cityVal === 'Tanger');
-            const isOtherCity = (cityVal !== '' && !isTangier);
-            tangierBox.classList.toggle('is-hidden', !isTangier);
-            otherCityNote.classList.toggle('is-hidden', !isOtherCity);
-
-            // 3. اقتراح الترقية الذكي للوسادة الفردية خارج طنجة
-            const showPadNudge = isOtherCity && (productVal === 'pad1' || productVal === 'pad2');
-            upgradeNudge.classList.toggle('is-hidden', !showPadNudge);
-
-            // 4. تحديث الملخص الفوري
-            summaryProductEl.textContent = productSelect.selectedOptions[0].text;
-            const addons = getSelectedAddons();
-            if (addons.length > 0) {
-                summaryAddonsEl.textContent = addons.join(' + ');
-                summaryAddonsRow.classList.remove('is-hidden');
-            } else {
-                summaryAddonsRow.classList.add('is-hidden');
-            }
-            summaryDeliveryEl.textContent = getDeliveryLabel();
-        }
-
-        function selectProduct(productKey) {
-            productSelect.value = productKey;
-            updateOrderUX();
-            document.getElementById('order-form').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function upgradeToPack2() {
-            productSelect.value = 'pack2';
-            updateOrderUX();
-        }
-
-        async function sendWhatsAppOrder(e) {
-            e.preventDefault();
-            const productText = productSelect.selectedOptions[0].text;
-            const name = document.getElementById('name').value.trim();
-            const phone = document.getElementById('phone').value.trim();
-            const cityText = citySelect.selectedOptions[0].text;
-            const addons = getSelectedAddons();
-            const deliveryLabel = getDeliveryLabel();
-            const checkedTangierMode = document.querySelector('input[name="tangier_mode"]:checked');
-            const honeypotInput = document.getElementById('website');
-            const orderDetails = {
-                lang: document.documentElement.lang,
-                name,
-                phone,
-                city: cityText,
-                product_key: productSelect.value,
-                product_label: productText,
-                addons,
-                delivery_mode: citySelect.value === 'Tanger'
-                    ? (checkedTangierMode ? checkedTangierMode.value : '')
-                    : (citySelect.value ? 'cod' : ''),
-                website: honeypotInput ? honeypotInput.value : ''
-            };
-
-            const lines = [
-                waGreeting,
-                `- ${waName} : ${name}`,
-                `- ${waPhone} : ${phone}`,
-                `- ${waCity} : ${cityText}`,
-                `- ${waProduct} : ${productText}`
-            ];
-
-            if (addons.length > 0) {
-                lines.push(`- ${waAddons} : ${addons.join(' + ')}`);
-            }
-            lines.push(`- ${waDelivery} : ${deliveryLabel}`);
-
-            const message = lines.join('\n');
-            let timeoutId;
-            const timeout = new Promise((resolve) => {
-                timeoutId = setTimeout(resolve, 800);
-            });
-            await Promise.race([
-                fetch('/api/orders', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(orderDetails),
-                    keepalive: true
-                }).catch(() => null),
-                timeout
-            ]);
-            clearTimeout(timeoutId);
-            window.location.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
-        }
-
-        productSelect.addEventListener('change', updateOrderUX);
-        citySelect.addEventListener('change', updateOrderUX);
-        addonCheckboxes.forEach((cb) => cb.addEventListener('change', updateOrderUX));
-        tangierRadios.forEach((radio) => radio.addEventListener('change', updateOrderUX));
-        updateOrderUX();
-
-        const mobileStickyCta = document.querySelector('.mobile-sticky-cta');
-
-        if ('IntersectionObserver' in window && orderForm && mobileStickyCta) {
-            const orderFormObserver = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    mobileStickyCta.classList.toggle('is-hidden', entry.isIntersecting);
-                });
-            });
-            orderFormObserver.observe(orderForm);
-        }
-    </script>
-
-<script>
-        /* Visual enhancements only: header state + scroll reveal (no order logic) */
-        (function () {
-            var header = document.querySelector('header');
-            if (header) {
-                var onScroll = function () {
-                    header.classList.toggle('is-scrolled', window.scrollY > 8);
-                };
-                onScroll();
-                window.addEventListener('scroll', onScroll, { passive: true });
-            }
-
-            var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (reduceMotion || !('IntersectionObserver' in window)) return;
-
-            var targets = document.querySelectorAll(
-                '.section-head, .trust-grid, .feature-card, .edu-notice, .product-card, .group-banner, ' +
-                '.comparison-card, .technique-card, .techniques-cta, .faq-item, .order-box'
-            );
-            var observer = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-
-            targets.forEach(function (el) {
-                var position = Array.prototype.indexOf.call(el.parentNode.children, el);
-                el.style.setProperty('--reveal-delay', (position % 4) * 80 + 'ms');
-                el.classList.add('reveal-item');
-                observer.observe(el);
-            });
-        })();
-    </script>
 
 </body>
 

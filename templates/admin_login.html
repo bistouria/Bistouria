@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration — Connexion | Bistouria.ma</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0F2942">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+    <link rel="alternate icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=css_version|default(1)) }}">
+    <style>
+        body.admin-auth-body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 0;
+            background: linear-gradient(160deg, #091B2C 0%, #0F2942 55%, #163C61 100%);
+        }
+
+        .admin-auth-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 20px;
+        }
+
+        .admin-auth-card {
+            width: 100%;
+            max-width: 440px;
+            background: #FFFFFF;
+            border-radius: 18px;
+            padding: 36px 32px;
+            box-shadow: 0 24px 56px -12px rgba(9, 27, 44, 0.55);
+            border: 1px solid rgba(2, 132, 199, 0.16);
+        }
+
+        .admin-auth-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: #E0F2FE;
+            color: #0284C7;
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .admin-auth-card h1 {
+            font-size: 1.5rem;
+            color: #0F2942;
+            margin-bottom: 8px;
+        }
+
+        .admin-auth-card p.sub {
+            font-size: 0.92rem;
+            color: #475569;
+            margin-bottom: 24px;
+        }
+
+        .admin-alert {
+            padding: 13px 15px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .admin-alert-error {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+        }
+
+        .admin-alert-setup {
+            background: #FFFBEB;
+            border: 1px solid #FCD34D;
+            color: #92400E;
+        }
+
+        .admin-alert code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            background: rgba(15, 41, 66, 0.08);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.84rem;
+        }
+
+        .admin-field {
+            margin-bottom: 20px;
+        }
+
+        .admin-field label {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #0F2942;
+            margin-bottom: 8px;
+        }
+
+        .admin-field input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 10px;
+            font-family: var(--font-sans);
+            font-size: 0.96rem;
+            color: #1E293B;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .admin-field input:focus {
+            outline: none;
+            border-color: #0284C7;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+        }
+
+        .admin-submit-btn {
+            width: 100%;
+            background: #059669;
+            color: #FFFFFF;
+        }
+
+        .admin-submit-btn:hover {
+            background: #047857;
+        }
+    </style>
+</head>
+
+<body class="admin-auth-body">
+    <header>
+        <div class="container nav-inner">
+            <a href="/" class="brand">BISTOURIA<span>.MA</span></a>
+            <div class="nav-actions">
+                <a href="/" class="lang-btn">Retour à la boutique</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-auth-main">
+        <div class="admin-auth-card">
+            <span class="admin-auth-badge">Espace Administration</span>
+            <h1>Gestion des commandes</h1>
+            {% if setup_missing %}
+            <p class="sub">Le tableau de bord administrateur est verrouillé par sécurité.</p>
+            <div class="admin-alert admin-alert-setup">
+                <strong>Configuration requise (503) :</strong> définissez la variable d'environnement
+                <code>BISTOURIA_ADMIN_PASSWORD</code> sur le serveur, puis rechargez l'application pour activer l'accès.
+            </div>
+            <a href="/" class="btn btn-primary" style="width: 100%;">Retour à l'accueil</a>
+            {% else %}
+            <p class="sub">Veuillez saisir le mot de passe administrateur pour accéder aux commandes Bistouria.ma.</p>
+            {% if error %}
+            <div class="admin-alert admin-alert-error" role="alert">{{ error }}</div>
+            {% endif %}
+            <form method="post" action="{{ url_for('admin_login') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <div class="admin-field">
+                    <label for="password">Mot de passe administrateur</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required autofocus>
+                </div>
+                <button type="submit" class="btn admin-submit-btn">Se connecter</button>
+            </form>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Bistouria.ma — Portail d'administration interne.</p>
+    </footer>
+</body>
+
+</html>

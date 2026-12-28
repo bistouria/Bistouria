@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord Commandes | Bistouria.ma</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0F2942">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+    <link rel="alternate icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=css_version|default(1)) }}">
+    <style>
+        body.admin-body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 0;
+            background: #F1F5F9;
+        }
+
+        .admin-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 32px 20px 56px;
+            width: 100%;
+            flex: 1;
+        }
+
+        .admin-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .admin-top-bar h1 {
+            font-size: 1.65rem;
+            color: #0F2942;
+            margin-top: 4px;
+        }
+
+        .admin-eyebrow {
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #0284C7;
+        }
+
+        .admin-top-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-export {
+            background: #059669;
+            color: #FFFFFF;
+            padding: 10px 18px;
+            font-size: 0.88rem;
+            border-radius: 9px;
+        }
+
+        .btn-export:hover {
+            background: #047857;
+        }
+
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: #FFFFFF;
+            padding: 7px 14px;
+            font-size: 0.86rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: var(--font-display);
+            font-weight: 600;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .kpi-card {
+            background: #FFFFFF;
+            border-radius: 14px;
+            padding: 20px 22px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 2px 8px rgba(15, 41, 66, 0.04);
+            border-top: 3px solid #0F2942;
+        }
+
+        .kpi-card.kpi-accent {
+            border-top-color: #0284C7;
+        }
+
+        .kpi-card.kpi-emerald {
+            border-top-color: #059669;
+        }
+
+        .kpi-label {
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748B;
+            margin-bottom: 8px;
+        }
+
+        .kpi-value {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #0F2942;
+            line-height: 1.2;
+        }
+
+        .kpi-card.kpi-accent .kpi-value {
+            color: #0284C7;
+        }
+
+        .kpi-card.kpi-emerald .kpi-value {
+            color: #059669;
+        }
+
+        .kpi-sub {
+            margin-top: 6px;
+            font-size: 0.82rem;
+            color: #64748B;
+        }
+
+        /* Filter bar */
+        .filter-card {
+            background: #FFFFFF;
+            border-radius: 14px;
+            padding: 18px 20px;
+            border: 1px solid #E2E8F0;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .filter-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            flex: 1;
+        }
+
+        .filter-input,
+        .filter-select {
+            padding: 10px 14px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 9px;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            color: #1E293B;
+            background: #FFFFFF;
+        }
+
+        .filter-input {
+            min-width: 250px;
+            flex: 1;
+        }
+
+        .filter-input:focus,
+        .filter-select:focus {
+            outline: none;
+            border-color: #0284C7;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+        }
+
+        .btn-filter {
+            background: #0F2942;
+            color: #FFFFFF;
+            padding: 10px 18px;
+            font-size: 0.88rem;
+            border-radius: 9px;
+        }
+
+        .btn-filter:hover {
+            background: #163C61;
+        }
+
+        .btn-reset {
+            color: #475569;
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 8px 10px;
+        }
+
+        .btn-reset:hover {
+            color: #0F2942;
+            text-decoration: underline;
+        }
+
+        /* Orders table */
+        .table-card {
+            background: #FFFFFF;
+            border-radius: 14px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 16px rgba(15, 41, 66, 0.04);
+            overflow: hidden;
+        }
+
+        .table-meta {
+            padding: 14px 20px;
+            background: #F8FAFC;
+            border-bottom: 1px solid #E2E8F0;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #475569;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table.orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.89rem;
+        }
+
+        .orders-table th {
+            background: #0F2942;
+            color: #FFFFFF;
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 13px 16px;
+            white-space: nowrap;
+        }
+
+        .orders-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #E2E8F0;
+            vertical-align: top;
+        }
+
+        .orders-table tbody tr:hover {
+            background: #F8FAFC;
+        }
+
+        .order-id {
+            font-family: var(--font-display);
+            font-weight: 800;
+            color: #0F2942;
+        }
+
+        .order-date {
+            display: block;
+            font-size: 0.78rem;
+            color: #64748B;
+            margin-top: 3px;
+            white-space: nowrap;
+        }
+
+        .client-name {
+            font-weight: 700;
+            color: #0F2942;
+            display: block;
+        }
+
+        .client-phone {
+            color: #0284C7;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .client-phone:hover {
+            text-decoration: underline;
+        }
+
+        .meta-pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #F1F5F9;
+            color: #475569;
+            margin-top: 4px;
+        }
+
+        .addon-tag {
+            display: inline-block;
+            margin-top: 5px;
+            margin-right: 4px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: #F0F9FF;
+            border: 1px solid #BAE6FD;
+            color: #0369A1;
+            font-size: 0.76rem;
+            font-weight: 500;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-family: var(--font-display);
+            font-size: 0.77rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-nouveau {
+            background: #E0F2FE;
+            color: #0284C7;
+        }
+
+        .status-confirme {
+            background: #E0E7FF;
+            color: #3730A3;
+        }
+
+        .status-livre {
+            background: #D1FAE5;
+            color: #059669;
+        }
+
+        .status-annule {
+            background: #FEE2E2;
+            color: #B91C1C;
+        }
+
+        .status-form {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .status-select {
+            padding: 6px 10px;
+            border: 1px solid #CBD5E1;
+            border-radius: 7px;
+            font-size: 0.82rem;
+            background: #FFFFFF;
+            color: #0F2942;
+            font-weight: 600;
+        }
+
+        .btn-status-save {
+            padding: 6px 12px;
+            border-radius: 7px;
+            border: none;
+            background: #0284C7;
+            color: #FFFFFF;
+            font-family: var(--font-display);
+            font-size: 0.79rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-status-save:hover {
+            background: #0369A1;
+        }
+
+        .empty-state {
+            padding: 48px 24px;
+            text-align: center;
+            color: #64748B;
+        }
+
+        @media (max-width: 960px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-input {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-body">
+    <header>
+        <div class="container nav-inner">
+            <a href="/admin" class="brand">BISTOURIA<span>.MA</span></a>
+            <div class="nav-actions">
+                <a href="/" target="_blank" rel="noopener noreferrer" class="lang-btn">Boutique</a>
+                <form method="post" action="{{ url_for('admin_logout') }}" style="display: inline;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <button type="submit" class="btn-logout">Déconnexion</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <div class="admin-top-bar">
+            <div>
+                <span class="admin-eyebrow">Administration Bistouria.ma</span>
+                <h1>Tableau de bord des commandes</h1>
+            </div>
+            <div class="admin-top-actions">
+                <a href="{{ url_for('admin_export_csv', status=status_filter, q=search_query) }}" class="btn btn-export">
+                    Exporter CSV (Excel)
+                </a>
+            </div>
+        </div>
+
+        <!-- Cartes KPI -->
+        <section class="kpi-grid" aria-label="Indicateurs clés">
+            <article class="kpi-card">
+                <div class="kpi-label">Total Commandes</div>
+                <div class="kpi-value">{{ kpis.total_orders }}</div>
+                <div class="kpi-sub">Toutes les commandes reçues</div>
+            </article>
+            <article class="kpi-card kpi-accent">
+                <div class="kpi-label">Nouvelles (nouveau)</div>
+                <div class="kpi-value">{{ kpis.new_orders }}</div>
+                <div class="kpi-sub">En attente de confirmation</div>
+            </article>
+            <article class="kpi-card">
+                <div class="kpi-label">Tanger vs Autres villes</div>
+                <div class="kpi-value">{{ kpis.tangier_orders }} / {{ kpis.other_city_orders }}</div>
+                <div class="kpi-sub">{{ kpis.tangier_orders }} Tanger • {{ kpis.other_city_orders }} Hors Tanger</div>
+            </article>
+            <article class="kpi-card kpi-emerald">
+                <div class="kpi-label">Chiffre d'affaires (MAD)</div>
+                <div class="kpi-value">{{ kpis.total_revenue }} MAD</div>
+                <div class="kpi-sub">Hors commandes annulées</div>
+            </article>
+        </section>
+
+        <!-- Barre de recherche & filtrage -->
+        <section class="filter-card" aria-label="Filtres">
+            <form method="get" action="{{ url_for('admin_dashboard') }}" class="filter-form">
+                <input type="search" name="q" value="{{ search_query }}" class="filter-input"
+                    placeholder="Rechercher par nom, téléphone ou ville…">
+                <select name="status" class="filter-select" aria-label="Filtrer par statut">
+                    <option value="" {% if not status_filter %}selected{% endif %}>Tous les statuts</option>
+                    {% for code, label in status_labels.items() %}
+                    <option value="{{ code }}" {% if status_filter == code %}selected{% endif %}>{{ label }} ({{ code }})</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-filter">Filtrer</button>
+                {% if status_filter or search_query %}
+                <a href="{{ url_for('admin_dashboard') }}" class="btn-reset">Réinitialiser</a>
+                {% endif %}
+            </form>
+        </section>
+
+        <!-- Liste des commandes -->
+        <section class="table-card">
+            <div class="table-meta">
+                <span>{{ orders|length }} commande(s) affichée(s)</span>
+                <span>Base SQLite synchronisée</span>
+            </div>
+            {% if orders %}
+            <div class="table-wrap">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th># / Date</th>
+                            <th>Client</th>
+                            <th>Ville &amp; Réception</th>
+                            <th>Produit &amp; Options</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                            <th>Mise à jour</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td>
+                                <span class="order-id">#{{ order.id }}</span>
+                                <span class="order-date">{{ order.created_display }}</span>
+                            </td>
+                            <td>
+                                <span class="client-name">{{ order.name }}</span>
+                                <a href="tel:{{ order.phone }}" class="client-phone">{{ order.phone }}</a>
+                                <br><span class="meta-pill">{{ order.lang|upper }}</span>
+                            </td>
+                            <td>
+                                <strong>{{ order.city }}</strong><br>
+                                <span class="meta-pill">{{ order.delivery_display }}</span>
+                            </td>
+                            <td>
+                                <strong>{{ order.product_label }}</strong>
+                                {% for addon in order.addons_list %}
+                                <br><span class="addon-tag">+ {{ addon }}</span>
+                                {% endfor %}
+                            </td>
+                            <td>
+                                <strong>{{ order.amount }} MAD</strong>
+                            </td>
+                            <td>
+                                <span class="status-badge status-{{ order.status }}">
+                                    {{ status_labels.get(order.status, order.status) }}
+                                </span>
+                            </td>
+                            <td>
+                                <form method="post" action="{{ url_for('admin_update_order_status', order_id=order.id) }}" class="status-form">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                    <input type="hidden" name="next_status" value="{{ status_filter }}">
+                                    <input type="hidden" name="next_q" value="{{ search_query }}">
+                                    <select name="status" class="status-select" aria-label="Changer le statut de la commande #{{ order.id }}">
+                                        {% for code, label in status_labels.items() %}
+                                        <option value="{{ code }}" {% if order.status == code %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <button type="submit" class="btn-status-save">OK</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <strong>Aucune commande trouvée.</strong>
+                <p style="margin-top: 6px; font-size: 0.9rem;">Aucune commande ne correspond aux critères actuels.</p>
+            </div>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Bistouria.ma — Tableau de bord interne.</p>
+    </footer>
+</body>
+
+</html>

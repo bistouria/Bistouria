@@ -4,10 +4,10 @@ Bilingual (FR/EN) Flask e-commerce storefront for **Bistouria.ma** — surgical 
 
 ## Stack & Structure
 
-- `app.py` — Flask application, SEO endpoints (`/robots.txt`, `/sitemap.xml`), custom error handlers, and `POST /api/orders` logging (SQLite + UTF-8 BOM CSV) prior to WhatsApp redirection.
+- `app.py` — Flask application, SEO endpoints (`/robots.txt`, `/sitemap.xml`), security headers & IP rate limiting, `POST /api/orders` logging (SQLite + UTF-8 BOM CSV), and protected `/admin` orders dashboard.
 - `data.py` — Single source of truth for bilingual copy (`fr` / `en`), prices, Moroccan cities, and store metadata.
-- `templates/` — Main storefront (`index.html`) and branded error pages (`404.html`, `500.html`).
-- `static/` — Responsive clinical design system (`css/style.css`) and product/brand imagery (`images/`).
+- `templates/` — Main storefront (`index.html`), admin portal (`admin_login.html`, `admin.html`), and branded error pages (`404.html`, `500.html`).
+- `static/` — Responsive clinical design system (`css/style.css`), storefront logic (`js/main.js`), and product/brand imagery (`images/`).
 - `tests/` — Automated unit and integration tests (`test_app.py`).
 
 ## Local Setup
@@ -26,11 +26,15 @@ pip install -r requirements.txt
 # 3. (Optional) Configure local environment variables
 cp .env.example .env
 
-# 4. Run the local server (FLASK_DEBUG=1 enables auto-reload locally)
+# 4. Set an admin password to test the /admin orders dashboard locally (PowerShell example):
+$env:BISTOURIA_ADMIN_PASSWORD="your-local-admin-password"
+
+# 5. Run the local server (FLASK_DEBUG=1 enables auto-reload locally)
 python app.py
 ```
 
-Open `http://127.0.0.1:5000` in your browser.
+- Storefront: `http://127.0.0.1:5000`
+- Admin Dashboard: `http://127.0.0.1:5000/admin` (fails closed with HTTP `503` if `BISTOURIA_ADMIN_PASSWORD` is unset).
 
 ## Linting & Automated Tests
 
@@ -50,4 +54,4 @@ python -m unittest discover -s tests -v
    cd ~/mysite && git pull origin main
    pip install -r requirements.txt
    ```
-3. Go to the **Web** tab in the PythonAnywhere dashboard, ensure necessary environment variables (e.g., `BISTOURIA_WHATSAPP`, `FLASK_SECRET_KEY`) are configured in your WSGI file or environment, and click **Reload**.
+3. Go to the **Web** tab in the PythonAnywhere dashboard, ensure your environment variables (`BISTOURIA_WHATSAPP`, `FLASK_SECRET_KEY`, and `BISTOURIA_ADMIN_PASSWORD`) are configured in your WSGI file (`os.environ[...]`) or environment, and click **Reload**.
