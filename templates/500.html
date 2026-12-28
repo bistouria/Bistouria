@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 — Erreur serveur | Bistouria.ma</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0F2942">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+    <link rel="alternate icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=css_version|default(1)) }}">
+</head>
+
+<body style="min-height: 100vh; display: flex; flex-direction: column; padding-bottom: 0;">
+    <header>
+        <div class="container nav-inner">
+            <a href="/" class="brand">BISTOURIA<span>.MA</span></a>
+            <div class="nav-actions">
+                <a href="/" class="btn btn-primary nav-order-cta" style="padding: 8px 16px; font-size: 0.9rem;">Accueil</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="hero" style="flex: 1; display: flex; align-items: center; padding: 84px 0;">
+        <div class="container">
+            <span class="badge">Erreur 500 • Incident temporaire</span>
+            <h1>Une erreur inattendue s'est produite</h1>
+            <p>Notre serveur a rencontré un problème momentané. Veuillez réessayer dans quelques instants ou revenir à la page d'accueil.<br><small style="opacity: 0.82;">Something went wrong on our end — please try again shortly or return home.</small></p>
+            <div class="hero-btns">
+                <a href="/" class="btn btn-primary">Retour à l'accueil</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <a href="/" class="brand footer-brand">BISTOURIA<span>.MA</span></a>
+        <p>© 2026 Bistouria.ma — Usage éducatif et simulation médicale uniquement (matériel non stérile).</p>
+    </footer>
+</body>
+
+</html>

@@ -17,6 +17,8 @@
     <meta property="og:image" content="{{ url_for('static', filename='images/Pack-1.jpg', _external=True) }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0F2942">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+    <link rel="alternate icon" href="/favicon.ico">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -474,6 +476,10 @@
                     data-wa-delivery="{{ t.wa_delivery }}"
                     data-summary-delivery-pending="{{ t.summary_delivery_pending }}"
                     data-summary-delivery-cod="{{ t.summary_delivery_cod }}">
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="website">Website</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
                     <div class="form-group">
                         <label for="product">{{ t.lbl_product }}</label>
                         <select id="product" required>
@@ -749,6 +755,7 @@
             const addons = getSelectedAddons();
             const deliveryLabel = getDeliveryLabel();
             const checkedTangierMode = document.querySelector('input[name="tangier_mode"]:checked');
+            const honeypotInput = document.getElementById('website');
             const orderDetails = {
                 lang: document.documentElement.lang,
                 name,
@@ -759,7 +766,8 @@
                 addons,
                 delivery_mode: citySelect.value === 'Tanger'
                     ? (checkedTangierMode ? checkedTangierMode.value : '')
-                    : (citySelect.value ? 'cod' : '')
+                    : (citySelect.value ? 'cod' : ''),
+                website: honeypotInput ? honeypotInput.value : ''
             };
 
             const lines = [

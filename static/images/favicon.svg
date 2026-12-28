@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bistouria.ma">
+  <rect width="64" height="64" rx="14" fill="#0F2942"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#0284C7" stroke-width="2.5"/>
+  <path d="M27 15h10a2.5 2.5 0 0 1 2.5 2.5v9h9A2.5 2.5 0 0 1 51 29v6a2.5 2.5 0 0 1-2.5 2.5h-9v9A2.5 2.5 0 0 1 37 49H27a2.5 2.5 0 0 1-2.5-2.5v-9h-9A2.5 2.5 0 0 1 13 35v-6a2.5 2.5 0 0 1 2.5-2.5h9v-9A2.5 2.5 0 0 1 27 15Z" fill="#FFFFFF"/>
+  <rect x="27.5" y="27.5" width="9" height="9" rx="2" transform="rotate(45 32 32)" fill="#0284C7"/>
+</svg>
